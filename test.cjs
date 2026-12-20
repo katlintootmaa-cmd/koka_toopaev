@@ -18,6 +18,19 @@ async function test(){
   const customers=context.catalog(SQL,seed)
   assert.equal(customers.length,5)
   assert.equal(new Set(customers.map(g=>g.dishes.map(d=>d.id).join())).size,5)
+  const tasks=context.recipe(customers.slice(0,2),'saal')
+  for(const [i,sql] of [
+    [0,'SELECT ooteaeg AS aeg,nimi,id FROM kliendid ORDER BY nimi'],
+    [1,'SELECT klient_id,COUNT(roog_id) AS n FROM tellimused GROUP BY klient_id ORDER BY n DESC,1 LIMIT 2'],
+    [5,'SELECT roog_id FROM tellimused WHERE klient_id=1 OR klient_id=2 GROUP BY roog_id'],
+    [11,'UPDATE road SET varu=CASE WHEN id IN (1,3) THEN varu-1 ELSE varu END'],
+    [19,'DELETE FROM jarjekord WHERE klient_id=1 OR klient_id=2 RETURNING klient_id']
+  ]){
+    for(const extra of ['',tasks[i].check])assert(context.evaluate(SQL,seed,tasks,i,sql,extra).ok,sql)
+  }
+  assert(!context.evaluate(SQL,seed,tasks,11,'UPDATE road SET varu=varu-1').ok)
+  assert(!context.evaluate(SQL,seed,tasks,0,'SELECT * FROM kliendid UNION ALL SELECT * FROM kliendid').ok)
+  assert(!context.evaluate(SQL,seed,tasks,1,'SELECT 1,2 UNION ALL SELECT 4,3').ok)
   const winners=new Set()
   let games=0,steps=0,withoutMain=false
   for(const a of customers)for(const b of customers){

@@ -55,7 +55,8 @@ function evaluate(SQL,seed,tasks,step,sql,extra=''){
     }
     if(!result) throw Error('Kirjuta SQL-lause.')
     const changes=trial.getRowsModified()
-    const ok=changed ? changes===db.getRowsModified() && snapshot(trial)===target
+    // SQLite counts matched rows even when CASE leaves their values unchanged.
+    const ok=changed ? snapshot(trial)===target
                      : matches(result.values,expected.values,tasks[step].ordered)
     trial.close()
     db.close()

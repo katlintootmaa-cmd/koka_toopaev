@@ -72,6 +72,6 @@ Pildid pärinevad kahest automatiseeritud läbimängust Microsoft Edge’is.
 
 Mäng kasutab brauseris **SQLite 3.49.1** andmebaasi teegi **sql.js 1.14.0** kaudu. Algandmed on failis `kitchen.sql`. Käivita projekti kaustas `python -m http.server 8000 --bind 127.0.0.1` ja ava [kohalik mäng](http://127.0.0.1:8000/). Kõik vajalikud teegid on kaasas.
 
-Iga katse algab eraldi andmebaasis viimasest kinnitatud seisust. Mäng võrdleb väärtusi ja kordusi, teises ülesandes ka järjestust. Muudatuste puhul kontrollib mäng mõjutatud ridade arvu ja kõigi tabelite lõppseisu. Õnnestunud päringut kontrollitakse veel muudetud andmetel. Ühe SQL-lause piir on 500 rida ja viis sekundit.
+Iga katse algab eraldi andmebaasis viimasest kinnitatud seisust. Mäng võrdleb väärtusi ja kordusi, teises ülesandes ka järjestust. Muudatuste puhul kontrollib mäng kõigi tabelite lõppseisu. SQLite võib lugeda mõjutatuks ka read, mille väärtus jäi samaks. Seetõttu näidatakse ridade arvu tagasisidena. Õnnestunud päringut kontrollitakse veel muudetud andmetel. Ühe SQL-lause piir on 500 rida ja viis sekundit.
 
 Käivita `node test.cjs`, et kontrollida kümmet kliendipaari mõlema lõpuga, kokku 400 sammu. Test kasutab projekti enda SQLite’i teeki.

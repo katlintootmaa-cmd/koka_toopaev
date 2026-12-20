@@ -180,7 +180,7 @@ function execute(sql,preview=false){
   $('next').replaceChildren()
   $('output').replaceChildren()
   feedback('Päring on pooleli…')
-  const worker=new Worker('worker.js?v=shift1')
+  const worker=new Worker('worker.js?v=check30')
   let timer=setTimeout(()=>finish({error:'Andmebaasi laadimine võttis liiga kaua aega. Proovi uuesti.'}),30000)
   worker.onerror=()=>finish({error:'SQLite ei käivitunud. Ava mäng veebiserveri kaudu.'})
   worker.onmessage=e=>{
@@ -205,7 +205,7 @@ function execute(sql,preview=false){
         row.forEach(value=>add(tr,'td',value??'NULL'))
       })
       if(!values.length)add($('output'),'p','0 rida')
-    }else add($('output'),'p','Muudetud ridu: '+changes)
+    }else add($('output'),'p','SQLite’i mõjutatud ridu: '+changes)
     if(preview)return feedback(sql)
     if(hint)return feedback(hint,'error')
     if(!ok)return feedback(!recipe(guests,mode)[step].write?'Kontrolli veerge, ridu ja tingimusi. Proovi uuesti.':'Soovitud muudatus jäi tegemata. Taastasin eelmise seisu.','error')
@@ -268,7 +268,7 @@ function nextActions(){
 }
 
 function loadMenu(){
-  const worker=new Worker('worker.js?v=shift1')
+  const worker=new Worker('worker.js?v=check30')
   $('run').disabled=true
   feedback('Laadin köögi andmeid…')
   function fail(){
