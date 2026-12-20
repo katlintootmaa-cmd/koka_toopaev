@@ -12,6 +12,10 @@ Sind ootab õhtune vahetus restoranis. Vali viie kliendi seast kaks, võta nende
 | Oskar | ✓ | ✓ | ✓ | 38 min |
 | Eva | | | ✓ | 27 min |
 
+## Raskusastmed
+
+Vali ülesande kohal raskusaste. Kergel tasemel saad sammhaaval juhised ja SQL-i märksõnad. Keskmisel tasemel näed vajalikke andmeid ja oodatud tulemust. Raskel tasemel otsustad ise, milliseid veerge ja SQL-i võtteid kasutada. Taset saad muuta ka ülesande lahendamise ajal. Sinu päring ja senised tulemused jäävad alles. Vaikimisi on valitud keskmine tase. Kõigil tasemetel on samad 15 ülesannet, kolm vihjet ja kaks võimalikku lõppu.
+
 ## Mängujuhend
 
 1. Loe ülesannet. Nupust „Tabelite skeem“ avaneb ülevaade kõigist tabelitest. Vali noole alguses olev veerg, et näha ühendamise tingimust. Tabeli nimel klõpsates näed selle sisu. Nool ühendab võõrvõtme seotud tabeli veeruga. Noolega real klõpsates näed seotud tabeli andmeid. Ka teisi tabeleid saab uurida.

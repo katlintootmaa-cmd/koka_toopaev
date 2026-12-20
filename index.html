@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koka tööpäev · SQL-mäng</title>
-<link rel="stylesheet" href="style.css?v=hints39">
+<link rel="stylesheet" href="style.css?v=levels41">
 <header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 2-16 9 9 0 0 1 16 0 8 8 0 0 1 2 16v10H8zM8 26h20M14 22l-1-6m9 6 1-6"/></svg>Koka tööpäev</strong>
 <button id="help">?　Mängujuhend</button><button id="reset">↺　Alusta uuesti</button></nav></header>
 <main>
@@ -19,7 +19,16 @@
 <details id="usage"><summary>SQL-i võimalused <span id="usageScore" aria-live="polite"></span></summary><p id="usageNote"></p><ul id="usageList"></ul></details>
 <div class="grid">
 <article>
+<fieldset id="difficulty">
+  <legend>Raskusaste</legend>
+  <div>
+    <label><input type="radio" name="level" value="easy"><span>Kerge</span></label>
+    <label><input type="radio" name="level" value="medium" checked><span>Keskmine</span></label>
+    <label><input type="radio" name="level" value="hard"><span>Raske</span></label>
+  </div>
+</fieldset>
 <small id="number"></small><h2 id="title"></h2><p id="goal"></p>
+<ol id="guide" hidden></ol>
 <div id="tags"></div>
 <hr><div class="row schemaTitle"><h3>Andmebaas</h3><button id="openDiagram" aria-haspopup="dialog" aria-controls="diagram"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="2" width="7" height="6" rx="1"/><rect x="12" y="12" width="7" height="6" rx="1"/><path d="M4 8v7h8M8 5h8v7"/></svg>Tabelite skeem</button></div><div id="schema"></div>
 <details><summary>Kõik tabelid</summary><div id="all"></div></details>
@@ -38,7 +47,8 @@
 </div>
 </main>
 <dialog id="instructions"><h2>Mängujuhend</h2>
-<p>Kirjuta igal sammul üks SQL-lause. Ülesande all olevad märksõnad aitavad sul alustada. Kõigi tabelite ja nende seoste vaatamiseks vajuta nuppu „Tabelite skeem“. Klõpsa tabeli nimel, et näha andmeid. Nool viib võõrvõtme juurest seotud tabeli veeruni. Seotud tabeli avamiseks klõpsa noolega real.</p>
+<p>Vali ülesande kohal raskusaste. Kergel tasemel saad sammhaaval juhised ja SQL-i märksõnad. Keskmisel tasemel näed vajalikke andmeid ja oodatud tulemust. Raskel tasemel otsustad ise, milliseid veerge ja SQL-i võtteid kasutada. Taset saad muuta ka ülesande lahendamise ajal. Sinu päring ja senised tulemused jäävad alles.</p>
+<p>Kirjuta igal sammul üks SQL-lause. Kõigi tabelite ja nende seoste vaatamiseks vajuta nuppu „Tabelite skeem“. Klõpsa tabeli nimel, et näha andmeid. Nool viib võõrvõtme juurest seotud tabeli veeruni. Seotud tabeli avamiseks klõpsa noolega real.</p>
 <p>Vali soovitus nooleklahvidega ja kinnita valik tabeldusklahviga (Tab). Kirjuta tekstiväärtused ülakomade vahele. Vajuta nuppu „Käivita päring“ või kasuta klahvikombinatsiooni Ctrl + Enter.</p>
 <p>Ühe tööpäeva jooksul saad kasutada vihjet kolmes ülesandes. Vihjes asendab iga lünk (____) üht tabeli või veeru nime. Sama vihjet võid vaadata mitu korda.</p>
 <p>„Katseta“ käivitab ühe SQL-lause viimase kinnitatud seisu koopial. Näed tulemust või veateadet. Katse ei muuda mängu ega lähe lahendusena arvesse.</p>
@@ -57,5 +67,5 @@
   </div>
   <p id="joinHint" aria-live="polite">Vali noole alguses olev veerg, et näha ühendamise tingimust.</p>
 </dialog>
-<script src="recipe.js?v=tekst40"></script><script src="usage.js?v=use33"></script><script src="game.js?v=tekst40"></script><script src="complete.js?v=shift1"></script>
+<script src="recipe.js?v=levels41"></script><script src="usage.js?v=use33"></script><script src="game.js?v=levels41"></script><script src="complete.js?v=shift1"></script>
 </html>

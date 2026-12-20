@@ -6,7 +6,7 @@ const add=(parent,tag,text)=>{
   return el
 }
 const key='koka-toopaev-15-v1'
-let {step=0,ids=[],mode,historySQL=[],hintSteps=[]}=JSON.parse(localStorage.getItem(key)||'{}')
+let {step=0,ids=[],mode,historySQL=[],hintSteps=[],level='medium'}=JSON.parse(localStorage.getItem(key)||'{}')
 let catalog=[], guests=[], busy=false
 const input=$('sql')
 $('help').onclick=()=>$('instructions').showModal()
@@ -243,7 +243,7 @@ function schemaCard(parent,table,columns){
 
 const hintLimit=3
 function saveProgress(){
-  localStorage.setItem(key,JSON.stringify({step,ids,mode,historySQL,hintSteps}))
+  localStorage.setItem(key,JSON.stringify({step,ids,mode,historySQL,hintSteps,level}))
 }
 function showHint(open){
   const button=$('hintButton'), panel=$('hintSQL')
@@ -265,6 +265,24 @@ $('hintButton').onclick=()=>{
   showHint($('hintSQL').hidden)
 }
 
+function showInstructions(){
+  const {goal,tags}=recipe(guests,mode)[step]
+  const {steps,challenge}=instructionsFor(step,guests,mode)
+  $('goal').textContent=level==='hard'?challenge:goal
+  $('guide').replaceChildren()
+  $('tags').replaceChildren()
+  $('guide').hidden=level!=='easy'
+  if(level==='easy'){
+    steps.forEach(line=>add($('guide'),'li',line))
+    tags.split(' ').forEach(tag=>add($('tags'),'code',tag))
+  }
+}
+$('difficulty').onchange=e=>{
+  level=e.target.value
+  saveProgress()
+  showInstructions()
+}
+
 function render(){
   guests=ids.map(id=>catalog.find(g=>g.id===id))
   kitchen()
@@ -275,12 +293,12 @@ function render(){
     return ending()
   }
   showHint(false)
-  const {title,goal,related,tags}=recipe(guests,mode)[step]
+  const {title,related}=recipe(guests,mode)[step]
   $('number').textContent='ÜLESANNE '+String(step+1).padStart(2,'0')+' / 15'
   $('title').textContent=title
-  $('goal').textContent=goal
-  $('tags').replaceChildren()
-  tags.split(' ').forEach(tag=>add($('tags'),'code',tag))
+  $('difficulty').disabled=false
+  for(const radio of $('difficulty').elements)radio.checked=radio.value===level
+  showInstructions()
   $('schema').replaceChildren()
   $('all').replaceChildren()
   document.querySelector('.grid details').open=false
@@ -403,6 +421,7 @@ function nextActions(used){
 }
 
 function loadMenu(){
+  $('difficulty').disabled=true
   const worker=new Worker('worker.js?v=use33')
   $('try').disabled=$('run').disabled=true
   feedback('Laadin köögi andmeid…')

@@ -90,3 +90,63 @@ function recipe(guests=[],mode='saal'){
     'DELETE FROM jarjekord WHERE klient_id IN ('+ids+')','Tööpäev on läbi. Vaata kokkuvõtet.',extraQueue)
   return tasks
 }
+
+// Difficulty changes only the instructions. All levels share the same checks.
+function instructionsFor(index,guests,mode){
+  switch(index){
+    case 0:return {
+      steps:['Kirjuta SELECT ja lisa veerud id ning nimi. Eralda need komaga.','Kirjuta FROM ja lisa tabeli nimi.'],
+      challenge:'Koosta kõigi klientide nimekiri. Kuva iga kliendi tunnus ja nimi.'
+    }
+    case 1:return {
+      steps:['Vali tabelist kliendid veerud nimi ja ooteaeg.','Kasuta ORDER BY koos veeruga ooteaeg. Vaikimisi on järjestus kasvav.','Jäta LIMIT abil alles kaks esimest rida.'],
+      challenge:'Kes saavad kõige vähem oodata? Kuva kahe kõige lühema ooteajaga kliendi nimed ja ooteajad, lühem ooteaeg eespool.'
+    }
+    case 2:return {
+      steps:['Vali veerg klient_id ja lisa koma järel COUNT(*), mis loendab ridu.','Võta andmed tabelist tellimused.','Lisa GROUP BY ja kliendi tunnuse veerg, et saada iga kliendi kohta üks rida.'],
+      challenge:'Kui mahukas on iga kliendi tellimus? Kuva iga kliendi kohta ühel real tema tunnus ja tellitud roogade arv.'
+    }
+    case 3:
+    case 4:return {
+      steps:['Kirjuta INSERT INTO ja lisa tabeli nimi.','Kirjuta VALUES ning pane kliendi tunnus sulgudesse.'],
+      challenge:'Lisa järjekorda ainult '+guests[index-3].nimi+'. Jäta senine järjekord alles.'
+    }
+    case 5:return {
+      steps:['Kasuta SELECT DISTINCT koos veeruga roog_id.','Võta andmed tabelist tellimused.','Piira tulemust tingimusega WHERE klient_id IN ja lisa sulgudesse mõlema kliendi tunnused.'],
+      challenge:'Milliseid roogi tuleb kahele valitud kliendile valmistada? Kuva ainult roogade tunnused, igaüks ühe korra.'
+    }
+    case 6:return {
+      steps:['Vali tabelist tarvikud veerg nimi.','Kasuta tingimuses LIKE mustrit „salv%“. Pane muster ülakomade vahele.','Lisa AND abil tingimus, et varu oleks vähemalt 2.'],
+      challenge:'Leia tarvikud, mille nimi algab tähtedega „salv“ ja mida jätkub vähemalt kahele kliendile, üks kummalegi. Kuva ainult nimed.'
+    }
+    case 7:return {
+      steps:['Vali tabelist tarvikud veerud nimi ja varu.','Võrdle veergu nimi kummagi nimetusega eraldi. Ühenda tingimused sõnaga OR.'],
+      challenge:'Kui palju taldrikuid ja karpe on veel laos? Kuva kummagi tarviku nimi ja allesjäänud kogus.'
+    }
+    case 8:return {
+      steps:['Vali tellimused.klient_id ja road.nimi.','Alusta tabelist tellimused ning lisa INNER JOIN abil tabel road.','Kirjuta ON ja lisa ülesandes antud seos.'],
+      challenge:'Koosta kogu restorani tellimuste nimekiri. Kuva iga tellitud roa kohta eraldi real kliendi tunnus ja roa nimi.'
+    }
+    case 9:return {
+      steps:['Kasuta SELECT järel funktsiooni SUM ja pane veeru nimi minutid sulgudesse.','Vali tabel road. Piira read tingimusega WHERE id IN ja lisa sulgudesse tellitud roogade tunnused.'],
+      challenge:'Kui kaua kulub esimese valitud kliendi tellimuse valmistamiseks? Kuva ainult minutite koguarv. Ära arvesta serveerimist ega pakkimist.'
+    }
+    case 10:
+    case 11:return {
+      steps:['Kirjuta UPDATE ja lisa tabeli nimi.','Vähenda varu käsuga SET varu = varu - 1.','Kasuta WHERE id IN ja lisa sulgudesse ainult selle kliendi tellitud roogade tunnused.'],
+      challenge:'Klient on '+guests[index-10].nimi+'. Vähenda ainult tema tellitud roogade varu ühe portsjoni võrra iga roa kohta.'
+    }
+    case 12:return {
+      steps:['Vali käsuga UPDATE tabel tarvikud.','Lahuta SET abil veeru varu senisest väärtusest kasutatud '+(mode==='saal'?'taldrikute':'karpide')+' arv.','Piira muudatus tingimusega WHERE. Pane tarviku nimi ülakomade vahele.'],
+      challenge:'Iga portsjoni jaoks kulub üks '+routes[mode].item+'. Vähenda selle tarviku laoseisu mõlema tellimuse peale kokku kulunud koguse võrra.'
+    }
+    case 13:return {
+      steps:['Vali käsuga UPDATE tabel tellimused.','Määra SET abil veerule olek uus väärtus. Pane see ülakomade vahele.','Kasuta WHERE klient_id IN ja lisa sulgudesse mõlema kliendi tunnused.'],
+      challenge:'Märgi ainult kahe teenindatud kliendi kõigi tellitud roogade olekuks „'+routes[mode].status+'“.'
+    }
+    case 14:return {
+      steps:['Kirjuta DELETE FROM ja lisa tabeli nimi.','Piira kustutamist tingimusega WHERE klient_id IN. Pane klientide tunnused sulgudesse.'],
+      challenge:'Eemalda järjekorrast ainult need kaks klienti, keda teenindasid. Säilita nende tellimused.'
+    }
+  }
+}

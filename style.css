@@ -225,3 +225,16 @@ h1{font-size:32px}
 #hintButton:hover:not(:disabled){background:#ffdfa0}
 #hintButton:disabled{background:#f4f3ef;color:#625e56;border-color:var(--line);cursor:default}
 #hintSQL{background:#fff8e9;border-left:3px solid #dfa146;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 monospace;margin:10px 0;color:#493315}
+#difficulty{min-width:0;border:0;padding:0;margin:0 0 18px}
+#difficulty legend{padding:0;margin-bottom:6px;font-weight:600;font-size:14px}
+#difficulty div{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:3px;background:#eff3ed;padding:4px;border-radius:12px}
+#difficulty label{position:relative;cursor:pointer}
+#difficulty input{position:absolute;opacity:0;width:1px;height:1px}
+#difficulty span{display:block;text-align:center;padding:9px 0;border-radius:8px;font-size:14px;font-weight:600;color:var(--green)}
+#difficulty label:hover span{background:#dce7dc}
+#difficulty input:checked+span{background:var(--green);color:white}
+#difficulty input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+#guide{padding:12px 12px 12px 34px;border-radius:10px;background:#eff6ed;font-size:15px;overflow-wrap:anywhere}
+#guide li+li{margin-top:7px}
+#guide li::marker{font-weight:bold;color:var(--green)}
+#tags:empty{display:none}
