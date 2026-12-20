@@ -1,5 +1,5 @@
 importScripts('vendor/sql-wasm.js','recipe.js')
-const ready = Promise.all([initSqlJs(),fetch('kitchen.sql').then(r=>r.text())])
+const ready = Promise.all([initSqlJs({locateFile:file=>'vendor/'+file}),fetch('kitchen.sql').then(r=>r.text())])
 
 // Compare multisets, preserving duplicates. Only the ranking needs row order.
 function matches(rows,expected,ordered) {
