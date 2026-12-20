@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+:root{--green:#164b3c;--red:#b83820;--line:#e4e1d7}
+body{margin:0;color:#203a31;background:#f7f6ef;font:16px/1.5 "Open Sans",sans-serif}
+nav,main{width:min(1120px,93%);margin:auto}
+header{background:var(--green);color:white}
+nav,strong,.row,.progress,#next,#tags{display:flex;align-items:center;gap:12px}
+nav{height:74px}
+strong,h1,h2{font-family:Georgia,"Times New Roman",serif}
+strong{font-size:26px;margin-right:auto}
+button,summary{cursor:pointer;color:inherit;font:inherit;font-size:14px;font-weight:600;background:none;border:none;padding:8px 12px;border-radius:8px}
+button:hover,summary:hover{background:#e8ede7;color:var(--green)}
+#reset{border:1px solid #ffffff65}
+.hero,article,dialog{border-radius:18px;border:1px solid var(--line);background:#fff;padding:26px;box-shadow:0 3px 6px #32382506}
+.hero{margin:26px 0 22px;position:relative;overflow:hidden;padding:28px 36px;background:#ffedc9;border-color:#efdeb9}
+.hero img{height:100%;width:46%;object-fit:cover;position:absolute;right:0;top:0}
+small{color:var(--red);font-weight:bold;font-size:12px;letter-spacing:1.6px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,5vw,62px);letter-spacing:-2px;line-height:1.14;margin:4px 0;color:var(--green)}
+.hero p{width:55%}
+.progress,#bar{width:47%;font-size:13px;justify-content:space-between}
+.progress{margin:22px 0 8px}
+#bar{display:flex;gap:5px}
+i{background:#e5cfa5;height:8px;flex:1;border-radius:5px}
+.filled{background:var(--green)}
+.current{background:#e05b35}
+.grid{display:grid;grid-template-columns: .85fr 1.35fr;gap:22px;align-items:start;margin-bottom:50px}
+.grid>*,article{min-width:0}
+h2{font-size:32px;line-height:1.15;margin:10px 0 14px;letter-spacing:-.7px}
+h3{font-size:17px}
+#tags,#next{gap:7px;flex-wrap:wrap;margin-top:18px}
+code{font:bold 13px monospace;background:#edf3ec;color:var(--green);padding:4px 8px;border-radius:6px}
+hr{border:none;border-top:1px solid var(--line);margin:23px 0 18px}
+.table{display:block;width:100%;text-align:left;background:#f7f7f2;margin:10px 0;padding:12px 14px;border:1px solid var(--line)}
+.table span{display:block;font:14px/1.7 monospace;color:#526058;overflow-wrap:anywhere}
+.table b{font: bold 16px monospace;color:var(--green)}
+summary{padding-left:0}
+.row{justify-content:space-between}
+.editor{padding:14px 22px 20px}
+.code{position:relative;margin:10px 0 16px}
+textarea{display:block;resize:vertical;width:100%;min-height:145px;background:#172e29;color:#f9f5dc;border:0;border-radius:12px;padding:20px;font:16px/1.65 monospace;caret-color:#ffc253}
+textarea::placeholder{color:#afc2b9}
+#menu{position:absolute;top:52px;left:15px;z-index:2;background:white;box-shadow:0 3px 18px #0003;border-radius:8px;max-height:160px;overflow:auto}
+#menu button{display:block;width:100%;text-align:left;font-family:monospace}
+.selected{background:#ffedc9}
+.actions span,#feedback,#clear{font-size:14px;color:#5e6c64}
+.primary{background:#bb3c22;color:white;padding:12px 19px}
+.primary:hover{background:#922a16;color:white}
+#results{margin-top:18px;padding:20px 22px}
+#feedback{margin-top:10px;overflow-wrap:anywhere}
+#feedback.success,#feedback.error{padding:10px;background:#edf5e6;color:#19543c;border-radius:8px}
+#feedback.error{background:#ffebe6;color:#992c1c}
+#output{overflow:auto;max-height:220px}
+table{width:100%;font:14px monospace;text-align:left;border-collapse:collapse;margin-top:12px}
+td,th{padding:8px;border-bottom:1px solid var(--line)}
+th{background:#f6f5ef}
+dialog{max-width:min(90vw,500px);color:inherit}
+dialog p,.grid>article p{margin-bottom:12px}
+dialog::backdrop{background:#0b211aaa}
+@media(max-width:850px){
+.grid{grid-template-columns:100%}
+.hero img{width:39%;object-fit:contain}
+.hero p,.progress,#bar{width:62%}
+}
+@media(max-width:600px){
+nav{gap:0;flex-wrap:wrap;height:auto;padding:10px 0}
+strong{width:100%;font-size:21px}
+nav button{padding:6px;font-size:13px;margin:6px 6px 0 0}
+.hero,article,.editor{padding:17px}
+.hero{margin:14px 0}
+.hero img{top:-5px;height:95px;width:36%}
+.hero p,.progress,#bar{width:100%;font-size:14px}
+.hero p{margin-top:14px}
+h1{font-size:32px}
+.grid{gap:14px}
+.actions span{font-size:12px}
+}
