@@ -51,6 +51,16 @@ async function test(){
     assert(verify(plain.replace('SELECT','SELECT DISTINCT')))
     assert(verify(plain+' GROUP BY roog_id'))
   }
+  const tracker=vm.createContext({})
+  vm.runInContext(read('usage.js'),tracker)
+  const used=sql=>Array.from(tracker.usedFeatures(sql))
+  assert.deepEqual(used("select 'SUM(x) OR LIMIT', \"LIKE\" /* UPDATE */ from kliendid -- AND"),['SELECT','FROM'])
+  assert.deepEqual(used('UPDATE road SET varu=varu-1'),['UPDATE'])
+  assert.deepEqual(used('INSERT OR IGNORE INTO jarjekord VALUES(1)'),['INSERT'])
+  assert.deepEqual(used('SELECT nimi FROM tarvikud WHERE nimi IN (1,2)'),['SELECT','FROM','WHERE','IN'])
+  assert.deepEqual(used('SELECT * FROM road LEFT JOIN tellimused ON id=roog_id'),['SELECT','FROM','Võrdlused'])
+  assert.deepEqual(used("SELECT 'it''s DISTINCT', COUNT (*) FROM road GROUP /* note */ BY id"),['SELECT','FROM','COUNT','GROUP BY'])
+  assert.equal(new Set(tasks.flatMap(t=>used(t.sql))).size,18)
   const winners=new Set()
   let games=0,steps=0,withoutMain=false
   for(const a of customers)for(const b of customers){

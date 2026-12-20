@@ -6,7 +6,7 @@ const add=(parent,tag,text)=>{
   return el
 }
 const key='koka-toopaev-20-v1'
-let {step=0,ids=[],mode}=JSON.parse(localStorage.getItem(key)||'{}')
+let {step=0,ids=[],mode,historySQL=[]}=JSON.parse(localStorage.getItem(key)||'{}')
 let catalog=[], guests=[], busy=false
 const input=$('sql')
 $('help').onclick=()=>document.querySelector('dialog').showModal()
@@ -140,6 +140,7 @@ function render(){
   guests=ids.map(id=>catalog.find(g=>g.id===id))
   kitchen()
   progress()
+  showUsage(historySQL,step,step===phases.at(-1)[0])
   if(step===20){
     document.querySelector('.hero p').textContent='Mõlemad tellimused on täidetud. Tööpäev on läbi!'
     return ending()
@@ -180,7 +181,7 @@ function execute(sql,preview=false){
   $('next').replaceChildren()
   $('output').replaceChildren()
   feedback('Päring on pooleli…')
-  const worker=new Worker('worker.js?v=distinct32')
+  const worker=new Worker('worker.js?v=use33')
   let timer=setTimeout(()=>finish({error:'Andmebaasi laadimine võttis liiga kaua aega. Proovi uuesti.'}),30000)
   worker.onerror=()=>finish({error:'SQLite ei käivitunud. Ava mäng veebiserveri kaudu.'})
   worker.onmessage=e=>{
@@ -211,7 +212,9 @@ function execute(sql,preview=false){
     if(hint)return feedback(hint,'error')
     if(!ok)return feedback(!recipe(guests,mode)[step].write?'Kontrolli veerge, ridu ja tingimusi. Proovi uuesti.':'Soovitud muudatus jäi tegemata. Taastasin eelmise seisu.','error')
     feedback('✓ Õige! '+recipe(guests,mode)[step].success,'success')
-    nextActions()
+    const used=usedFeatures(sql)
+    if(used.length)add($('output'),'p','Selles lahenduses: '+used.join(' · '))
+    nextActions(used)
     $('next').scrollIntoView({block:'nearest'})
   }
 }
@@ -220,15 +223,16 @@ $('run').onclick=()=>execute(input.value)
 input.onkeydown=e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();execute(input.value)}
 }
-function nextActions(){
+function nextActions(used){
   const next=$('next')
   function advance(label,save=()=>{}){
     const button=add(next,'button',label)
     button.className='primary'
     button.onclick=()=>{
       save()
+      historySQL[step]=used
       step++
-      localStorage.setItem(key,JSON.stringify({step,ids,mode}))
+      localStorage.setItem(key,JSON.stringify({step,ids,mode,historySQL}))
       render()
       window.scrollTo(0,0)
     }
@@ -270,7 +274,7 @@ function nextActions(){
 }
 
 function loadMenu(){
-  const worker=new Worker('worker.js?v=distinct32')
+  const worker=new Worker('worker.js?v=use33')
   $('try').disabled=$('run').disabled=true
   feedback('Laadin köögi andmeid…')
   function fail(){

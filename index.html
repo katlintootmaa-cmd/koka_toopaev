@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koka tööpäev · SQL-mäng</title>
-<link rel="stylesheet" href="style.css?v=try31">
+<link rel="stylesheet" href="style.css?v=use33">
 <header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 2-16 9 9 0 0 1 16 0 8 8 0 0 1 2 16v10H8zM8 26h20M14 22l-1-6m9 6 1-6"/></svg>Koka tööpäev</strong>
 <button id="help">?　Mängujuhend</button><button id="reset">↺　Alusta uuesti</button></nav></header>
 <main>
@@ -16,6 +16,7 @@
 </section>
 <ol id="stages" aria-label="Tööpäeva etapid"></ol>
 <section class="pantry"><b>Tellimused</b><span id="stockState"></span><div id="stock"></div><details id="inventory" hidden><summary>Köögi inventar ja koostisosad</summary><div id="supplies"></div></details></section>
+<details id="usage"><summary>SQL-i võimalused <span id="usageScore" aria-live="polite"></span></summary><p id="usageNote"></p><ul id="usageList"></ul></details>
 <div class="grid">
 <article>
 <small id="number"></small><h2 id="title"></h2><p id="goal"></p>
@@ -43,5 +44,5 @@
 <p>Oranž tähistab praegust etappi ja linnuke lõpetatud etappi. Tellimuse riba näitab viit sammu alates järjekorda lisamisest kuni üleandmiseni. Valmis road on värvilised.</p>
 <p>Mäng salvestab sinu edenemise selles brauseris. Kui alustad uuesti, taastab mäng kõik varud.</p>
 <form method="dialog"><button class="primary">Selge</button></form></dialog>
-<script src="recipe.js?v=distinct32"></script><script src="game.js?v=distinct32"></script><script src="complete.js?v=shift1"></script>
+<script src="recipe.js?v=use33"></script><script src="usage.js?v=use33"></script><script src="game.js?v=use33"></script><script src="complete.js?v=shift1"></script>
 </html>
