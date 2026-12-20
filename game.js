@@ -333,7 +333,12 @@ function nextActions(used){
       step++
       localStorage.setItem(key,JSON.stringify({step,ids,mode,historySQL}))
       render()
-      window.scrollTo(0,0)
+      if(!input.isConnected){
+        document.querySelector('.ending').scrollIntoView({block:'start'})
+        return
+      }
+      input.focus({preventScroll:true})
+      input.closest('.editor').scrollIntoView({block:'nearest'})
     }
     return button
   }
