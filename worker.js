@@ -18,12 +18,23 @@ function matches(rows,expected,ordered) {
 function snapshot(db) {
   return JSON.stringify(Object.keys(tables).map(t=>db.exec('SELECT * FROM '+t+' ORDER BY 1')))
 }
-onmessage=async ({data:{sql,step,sort}})=>{
-  try {
-    const [SQL,seed]=await ready
+// Keep the task constraints fixed but change the rows that determine the answer.
+const checks = [
+  "INSERT INTO tellimused VALUES (10,7,'supp',1,'ootel'),(11,7,'supp',2,'ootel')",
+  "INSERT INTO tellimused VALUES (10,7,'lasanje',3,'ootel'),(11,5,'lasanje',1,'ootel')",
+  "UPDATE sahver SET grammid=299 WHERE id=1; INSERT INTO sahver VALUES (20,'lasanje roheline','pasta',300),(21,'minilasanje','pasta',400)",
+  "INSERT INTO sahver VALUES (20,'sool','kaste',3),(21,'õli','täidis',10),(22,'mesi','muu',100)",
+  "UPDATE sahver SET grammid=grammid+5; INSERT INTO sahver VALUES (20,'gouda','juust',95)",
+  "INSERT INTO tomatid VALUES (20,3,750),(21,2,160)",
+  "INSERT INTO vorm VALUES (8,3,2)",
+  "INSERT INTO tomatid VALUES (20,1,25),(21,2,25),(22,3,25)",
+  "INSERT INTO ahjud VALUES (3,0,0)",
+  "INSERT INTO tellimused VALUES (10,7,'lasanje',1,'ootel'),(11,8,'lasanje',1,'ootel'),(12,7,'supp',1,'ootel')"
+]
+function evaluate(SQL,seed,tasks,step,sql,extra=''){
     const db=new SQL.Database()
     db.run(seed)
-    const tasks=recipe(sort)
+    if(extra) db.run(extra)
     for(let i=6;i<step;i++) db.run(tasks[i][4])
     const goal=tasks[step][4]
     const before=db.export()
@@ -44,7 +55,23 @@ onmessage=async ({data:{sql,step,sort}})=>{
       result={columns,values}
     }
     if(!result) throw Error('Kirjuta SQL-lause.')
-    const ok=changed ? snapshot(trial)===target : matches(result.values,expected.values,step===5)
-    postMessage({ok,...result,changes:trial.getRowsModified()})
+    const changes=trial.getRowsModified()
+    const ok=changed ? changes===db.getRowsModified() && snapshot(trial)===target
+                     : matches(result.values,expected.values,step===5)
+    trial.close()
+    db.close()
+    return {ok,...result,changes}
+}
+onmessage=async ({data:{sql,step,sort,preview}})=>{
+  try {
+    const [SQL,seed]=await ready
+    const tasks=recipe(sort)
+    const result=evaluate(SQL,seed,tasks,step,sql)
+    if(result.ok && !preview){
+      try { result.ok=evaluate(SQL,seed,tasks,step,sql,checks[step]).ok }
+      catch { result.ok=false }
+      if(!result.ok) result.hint='Tulemus sobib siin, kuid teistsuguste andmetega mitte. Kontrolli tingimusi ja kasuta tabeli väärtusi.'
+    }
+    postMessage(result)
   } catch(e) {postMessage({error:e.message})}
 }

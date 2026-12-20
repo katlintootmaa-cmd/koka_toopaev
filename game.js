@@ -76,8 +76,8 @@ function execute(sql,preview=false){
   const timer=setTimeout(()=>finish({error:'Päringu täitmine võttis üle viie sekundi.'}),5000)
   worker.onerror=()=>finish({error:'SQLite ei käivitunud. Ava mäng veebiserveri kaudu.'})
   worker.onmessage=e=>finish(e.data)
-  worker.postMessage({step,sort,sql})
-  function finish({error,ok,columns,values,changes}){
+  worker.postMessage({step,sort,sql,preview})
+  function finish({error,ok,hint,columns,values,changes}){
     clearTimeout(timer)
     worker.terminate()
     busy=false
@@ -94,6 +94,7 @@ function execute(sql,preview=false){
       if(!values.length)add($('output'),'p','0 rida')
     }else add($('output'),'p','Muudetud ridu: '+changes)
     if(preview)return feedback(sql)
+    if(hint)return feedback(hint,'error')
     if(!ok)return feedback(step<6?'Kontrolli veerge, ridu ja tingimusi. Proovi uuesti.':'Soovitud muudatus jäi tegemata. Taastasin eelmise seisu.','error')
     feedback('✓ Õige! '+recipe(sort)[step][5],'success')
     function advance(label,choice){
