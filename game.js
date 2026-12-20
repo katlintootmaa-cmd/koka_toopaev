@@ -24,7 +24,7 @@ function render(){
   $('bar').replaceChildren()
   for(let i=0;i<10;i++) add($('bar'),'i','').className=i<step?'filled':i===step?'current':''
   if(done){
-    document.querySelector('h1').textContent='Lasanje on valmis!'
+    document.querySelector('h1').textContent='Valmis!'
     document.querySelector('.hero p').textContent='Laud 7 sai kõik kuus portsjonit. Tööpäev on läbi!'
     document.querySelector('.grid').replaceChildren()
     const card=add(document.querySelector('.grid'),'article','')
@@ -52,7 +52,7 @@ function render(){
     b.className='table'
     add(b,'b','▦  '+table)
     add(b,'span',cols.split(' ').join(' · '))
-    if(cols.includes('sort_id')) add(b,'span','sort_id → sordid.id')
+    if(cols.includes('sort_id')) add(b,'span','sort_id = sordid.id')
     b.onclick=()=>execute('SELECT * FROM '+table,true)
   }
   input.value=''

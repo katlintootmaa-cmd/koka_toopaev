@@ -74,3 +74,4 @@ h1{font-size:32px}
 .grid{gap:14px}
 .actions span{font-size:12px}
 }
+@media(max-width:360px){.hero img{width:29%}h1{font-size:27px}}
