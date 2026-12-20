@@ -21,6 +21,12 @@ function bill(guests,mode){
   return {minutes,sales,onTime,tips,cost,total:sales+tips-cost}
 }
 
+// Reference statements use uppercase keywords and lowercase identifiers.
+function sqlHint(sql){
+  return sql.replace(/'(?:''|[^'])*'|[a-z_]+/g,word=>word.startsWith("'")?word:'____')
+    .replace(/, */g,', ').replace(/ (FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|ON|SET|VALUES) /g,'\n$1 ')+';'
+}
+
 // One task describes the requested result, its reference statement and a second data set.
 function recipe(guests=[],mode='saal'){
   const tasks=[]

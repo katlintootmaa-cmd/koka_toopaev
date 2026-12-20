@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koka tööpäev · SQL-mäng</title>
-<link rel="stylesheet" href="style.css?v=diagram35">
+<link rel="stylesheet" href="style.css?v=hints39">
 <header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 2-16 9 9 0 0 1 16 0 8 8 0 0 1 2 16v10H8zM8 26h20M14 22l-1-6m9 6 1-6"/></svg>Koka tööpäev</strong>
 <button id="help">?　Mängujuhend</button><button id="reset">↺　Alusta uuesti</button></nav></header>
 <main>
@@ -27,6 +27,8 @@
 <section class="desk">
 <article class="editor">
 <div class="row"><h3>SQL-redaktor</h3><button id="clear">Tühjenda</button></div>
+<div class="row hints"><button id="hintButton" disabled aria-expanded="false" aria-controls="hintSQL">Kasuta vihjet</button><span id="hintCount" aria-live="polite"></span></div>
+<pre id="hintSQL" hidden></pre>
 <div class="code"><textarea id="sql" aria-label="SQL-päring" spellcheck="false" autocapitalize="off" placeholder="Kirjuta siia oma SQL-päring…"></textarea>
 <div id="menu" hidden></div></div>
 <div class="row actions"><span>Ctrl + Enter</span><button id="try" title="Käivita eraldi koopial ilma lahendust hindamata">Katseta</button><button class="primary" id="run">▶　Käivita päring</button></div>
@@ -38,6 +40,7 @@
 <dialog id="instructions"><h2>Mängujuhend</h2>
 <p>Kirjuta igal sammul üks SQL-lause. Ülesande all olevad märksõnad aitavad sul alustada. Nupust „Tabelite skeem“ näed kõiki seoseid. Klõpsa tabeli nimel, et näha andmeid. Nool viib võõrvõtme juurest seotud tabeli veeruni. Seotud tabeli avamiseks klõpsa noolega real.</p>
 <p>Vali soovitus nooleklahvidega ja kinnita valik tabeldusklahviga (Tab). Kirjuta tekstiväärtused ülakomade vahele. Vajuta nuppu „Käivita päring“ või kasuta klahvikombinatsiooni Ctrl + Enter.</p>
+<p>Ühe tööpäeva jooksul saad kasutada vihjet kolmes ülesandes. Vihjes asendab iga lünk (____) üht tabeli või veeru nime. Sama vihjet võid vaadata mitu korda.</p>
 <p>„Katseta“ käivitab ühe SQL-lause viimase kinnitatud seisu koopial. Näed tulemust või veateadet. Katse ei muuda mängu ega lähe lahendusena arvesse.</p>
 <p>Kolmanda päringu järel vali kaks klienti. Iga käik võtab köögis aega. Mõlemad kliendid saavad toidu korraga. Päringute kirjutamisele kulunud aeg ei lähe arvesse.</p>
 <p>12. sammu järel vali saal (+8 min) või kaasamüük (+3 min ja 1 € karbi eest). Õigel ajal teenindatud klient jätab 3 € jootraha. Mõlemad lõpud nõuavad 15 õnnestunud SQL-lauset.</p>
@@ -54,5 +57,5 @@
   </div>
   <p id="joinHint" aria-live="polite">Vali noole alguses olev veerg, et näha ühendamise tingimust.</p>
 </dialog>
-<script src="recipe.js?v=use33"></script><script src="usage.js?v=use33"></script><script src="game.js?v=focus38"></script><script src="complete.js?v=shift1"></script>
+<script src="recipe.js?v=hints39"></script><script src="usage.js?v=use33"></script><script src="game.js?v=hints39"></script><script src="complete.js?v=shift1"></script>
 </html>

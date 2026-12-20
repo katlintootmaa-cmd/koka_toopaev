@@ -6,7 +6,7 @@ const add=(parent,tag,text)=>{
   return el
 }
 const key='koka-toopaev-15-v1'
-let {step=0,ids=[],mode,historySQL=[]}=JSON.parse(localStorage.getItem(key)||'{}')
+let {step=0,ids=[],mode,historySQL=[],hintSteps=[]}=JSON.parse(localStorage.getItem(key)||'{}')
 let catalog=[], guests=[], busy=false
 const input=$('sql')
 $('help').onclick=()=>$('instructions').showModal()
@@ -241,6 +241,30 @@ function schemaCard(parent,table,columns){
   }
 }
 
+const hintLimit=3
+function saveProgress(){
+  localStorage.setItem(key,JSON.stringify({step,ids,mode,historySQL,hintSteps}))
+}
+function showHint(open){
+  const button=$('hintButton'), panel=$('hintSQL')
+  const used=hintSteps.includes(step)
+  const left=hintLimit-hintSteps.length
+  button.disabled=!used && left<=0
+  button.textContent=open?'Peida vihje':used?'Näita vihjet':'Kasuta vihjet'
+  button.setAttribute('aria-expanded',String(open))
+  $('hintCount').textContent='Vihjeid alles '+left+' / '+hintLimit
+  panel.hidden=!open
+  panel.textContent=open?sqlHint(recipe(guests,mode)[step].sql):''
+}
+$('hintButton').onclick=()=>{
+  if(!hintSteps.includes(step)){
+    if(hintSteps.length>=hintLimit)return
+    hintSteps.push(step)
+    saveProgress()
+  }
+  showHint($('hintSQL').hidden)
+}
+
 function render(){
   guests=ids.map(id=>catalog.find(g=>g.id===id))
   kitchen()
@@ -250,6 +274,7 @@ function render(){
     document.querySelector('.hero p').textContent='Mõlemad tellimused on täidetud. Tööpäev on läbi!'
     return ending()
   }
+  showHint(false)
   const {title,goal,related,tags}=recipe(guests,mode)[step]
   $('number').textContent='ÜLESANNE '+String(step+1).padStart(2,'0')+' / 15'
   $('title').textContent=title
@@ -331,7 +356,7 @@ function nextActions(used){
       save()
       historySQL[step]=used
       step++
-      localStorage.setItem(key,JSON.stringify({step,ids,mode,historySQL}))
+      saveProgress()
       render()
       if(!input.isConnected){
         document.querySelector('.ending').scrollIntoView({block:'start'})

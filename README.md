@@ -22,6 +22,10 @@
 5. Pärast 12. sammu vali teenindusviis. Viimased kolm SQL-lauset kulutavad taldrikuid või karpe, muudavad tellimuste olekut ning eemaldavad teenindatud kliendid järjekorrast. Vajuta „Lõpeta tööpäev“.
 6. Brauser salvestab kinnitatud sammud ja valikud. „Alusta uuesti“ taastab algseisu.
 
+## Vihjed
+
+Vajuta SQL-redaktori juures nuppu „Kasuta vihjet“. Ühe tööpäeva jooksul saad küsida vihjet kolmes ülesandes. Iga lünk (`____`) tähistab tabeli või veeru nime. Vihje ei muuda sinu kirjutatud SQL-lauset. Sama vihje uuesti avamine ei kuluta uut vihjet. Lehe värskendamisel jääb kasutatud vihjete arv alles.
+
 ## Kuidas edenemist jälgida
 
 Edenemisriba näitab, mitu sammu on 15-st tehtud. Viis ikooni näitavad tööjärge klientide valimisest väljastamiseni. Oranž tähistab praegust etappi, roheline linnuke lõpetatud etappi. Kummagi kliendi tellimusel on oma riba. Viis lõiku tähistavad järjekorda lisamist, töönimekirja koostamist, töö alustamist, roogade valmimist ja üleandmist. Valmis roogade pildid muutuvad värviliseks.

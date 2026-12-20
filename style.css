@@ -220,3 +220,8 @@ h1{font-size:32px}
   #map small{font-size:11px;padding:6px}
   #diagram #joinHint{font-size:12px}
 }
+.hints{flex-wrap:wrap;margin-top:8px;font-size:14px;color:#625339;gap:6px}
+#hintButton{background:#ffedc9;color:#704411;border:1px solid #efd6a4}
+#hintButton:hover:not(:disabled){background:#ffdfa0}
+#hintButton:disabled{background:#f4f3ef;color:#625e56;border-color:var(--line);cursor:default}
+#hintSQL{background:#fff8e9;border-left:3px solid #dfa146;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 monospace;margin:10px 0;color:#493315}
