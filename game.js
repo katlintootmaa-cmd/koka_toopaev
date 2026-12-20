@@ -58,7 +58,7 @@ function ending(){
   card.className='ending '+mode
   add(card,'small','20 / 20　 ·　 TÖÖPÄEV LÕPETATUD')
   add(card,'h2',route.end)
-  add(card,'p',mode==='saal'?'Laud on kaetud ja mõlemad külalised naudivad õhtusööki.':'Kaks klienti lahkusid sooja toiduga. Karbid läksid maksma '+result.cost+' €.')
+  add(card,'p',mode==='saal'?'Laud on kaetud ja mõlemad külalised naudivad õhtusööki.':'Mõlemad kliendid said oma road kaasa. Karbid läksid maksma '+result.cost+' €.')
   for(const g of guests)add(card,'p',g.nimi+' · '+g.dishes.map(d=>d.nimi).join(', ')+' · '+(result.minutes<=g.ooteaeg?'õigeks ajaks':'hilinesid '+(result.minutes-g.ooteaeg)+' min'))
   add(card,'h3',result.minutes+' min · Tulu '+result.total+' €')
   add(card,'p','Müük '+result.sales+' € + jootraha '+result.tips+' € − pakendid '+result.cost+' €')
@@ -176,7 +176,7 @@ function nextActions(){
     for(const g of catalog){
       const option=add(options,'button','')
       option.setAttribute('aria-pressed','false')
-      add(option,'b',g.nimi+' · '+g.ooteaeg+' min')
+      add(option,'b',g.id+'. '+g.nimi+' · '+g.ooteaeg+' min')
       add(option,'span',g.dishes.map(d=>d.nimi).join(' + '))
       add(option,'span',g.dishes.reduce((n,d)=>n+d.minutid,0)+' min tööd · '+g.dishes.reduce((n,d)=>n+d.hind,0)+' €')
       option.onclick=()=>{

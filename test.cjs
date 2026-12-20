@@ -18,9 +18,12 @@ async function test(){
   const customers=context.catalog(SQL,seed)
   assert.equal(customers.length,5)
   assert.equal(new Set(customers.map(g=>g.dishes.map(d=>d.id).join())).size,5)
+  const winners=new Set()
   let games=0,steps=0,withoutMain=false
   for(const a of customers)for(const b of customers){
     if(a.id>=b.id)continue
+    const pair=[a,b]
+    winners.add(Math.sign(context.bill(pair,'saal').total-context.bill(pair,'kaasa').total))
     for(const mode of ['saal','kaasa']){
       const guests=[a,b]
       const tasks=context.recipe(guests,mode)
@@ -57,6 +60,7 @@ async function test(){
       games++
     }
   }
+  assert(winners.has(-1)&&winners.has(1))
   assert(withoutMain)
   assert.equal(games,20)
   console.log(games+' läbimängu, '+steps+' sammu, kõik kontrollid läbitud.')

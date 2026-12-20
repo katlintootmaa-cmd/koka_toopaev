@@ -1,6 +1,6 @@
 CREATE TABLE kliendid(id INTEGER PRIMARY KEY, nimi TEXT, ooteaeg INTEGER);
 INSERT INTO kliendid VALUES
- (1,'Liis',24),(2,'Rasmus',36),(3,'Mari',32),(4,'Oskar',38),(5,'Eva',27);
+ (1,'Liis',25),(2,'Rasmus',28),(3,'Mari',32),(4,'Oskar',38),(5,'Eva',27);
 
 CREATE TABLE road(id INTEGER PRIMARY KEY, liik TEXT, nimi TEXT, hind INTEGER, minutid INTEGER, koostis TEXT, varu INTEGER);
 INSERT INTO road VALUES
