@@ -6,7 +6,7 @@ const add=(parent,tag,text)=>{
   return el
 }
 const key='koka-toopaev-15-v1'
-let {step=0,ids=[],mode,historySQL=[],hintSteps=[],level}=JSON.parse(localStorage.getItem(key)||'{}')
+let {step=0,ids=[],mode,historySQL=[],hintSteps=[],extraGoals=[],level}=JSON.parse(localStorage.getItem(key)||'{}')
 let catalog=[], guests=[], busy=false
 const input=$('sql')
 $('help').onclick=()=>$('instructions').showModal()
@@ -120,8 +120,9 @@ function kitchen(){
 function ending(){
   const route=routes[mode], result=bill(guests,mode)
   const grid=document.querySelector('.grid')
-  grid.replaceChildren()
-  const card=add(grid,'article','')
+  grid.hidden=true
+  const card=document.createElement('article')
+  grid.before(card)
   card.className='ending '+mode
   add(card,'small','15 / 15　 ·　 TÖÖPÄEV LÕPETATUD')
   add(card,'h2',route.end)
@@ -129,8 +130,12 @@ function ending(){
   for(const g of guests)add(card,'p',g.nimi+' · '+g.dishes.map(d=>d.nimi).join(', ')+' · '+(result.minutes<=g.ooteaeg?'Tellimus valmis õigel ajal.':'Tellimus hilines '+(result.minutes-g.ooteaeg)+(result.minutes-g.ooteaeg===1?' minuti.':' minutit.')))
   add(card,'h3',result.minutes+' min · Tulu '+result.total+' €')
   add(card,'p','Müük '+result.sales+' € + jootraha '+result.tips+' € − pakendid '+result.cost+' €')
+  const goals=add(card,'section','')
+  goals.id='goals'
+  goals.setAttribute('aria-live','polite')
+  showGoals()
   const again=add(card,'button','Uus tööpäev')
-  again.className='primary'
+  again.className='restart'
   again.onclick=$('reset').onclick
 }
 
@@ -241,34 +246,89 @@ function schemaCard(parent,table,columns){
   }
 }
 
+let practice=null
+function taskIndex(){
+  return practice ? practiceSteps[practice]-1 : step
+}
+
+function showGoals(){
+  const missing=remainingGoals(historySQL,extraGoals)
+  const panel=$('goals')
+  panel.replaceChildren()
+  add(panel,'h3','SQL-i õpieesmärgid · '+(features.length-missing.length)+' / '+features.length)
+  if(!missing.length){
+    add(panel,'p','✓ Kõik õpieesmärgid on saavutatud!').className='success'
+    return
+  }
+  add(panel,'p','Tööpäev on läbi. Puuduvaid võtteid saad harjutada algse ülesande andmetel. Sinu aeg ja tulu jäävad samaks.')
+  add(panel,'p','Vali lisaülesanne selle järgi, millist võtet soovid kasutada.')
+  const choices=add(panel,'div','')
+  choices.className='practiceChoices'
+  for(const name of missing){
+    const button=add(choices,'button',name+' →')
+    button.className='primary'
+    button.onclick=()=>{
+      if(busy)return
+      if(practice===name){input.focus();return}
+      practice=name
+      const grid=document.querySelector('.grid')
+      grid.hidden=false
+      renderTask()
+      grid.scrollIntoView({block:'start'})
+      input.focus({preventScroll:true})
+    }
+  }
+}
+
+function finishPractice(used){
+  if(!used.includes(practice)){
+    return feedback('Tulemus on õige. '+practicePrompt(practice)+' Proovi uuesti.','error')
+  }
+  const earned=remainingGoals(historySQL,extraGoals).filter(name=>used.includes(name))
+  extraGoals.push(...earned)
+  saveProgress()
+  practice=null
+  document.querySelector('.grid').hidden=true
+  showGoals()
+  showUsage(historySQL,step,true,extraGoals)
+  const result=add($('goals'),'details','')
+  add(result,'summary','✓ Lisaülesanne lahendatud · '+earned.join(', ')+' · Vaata tulemust')
+  const rows=add(result,'div','')
+  rows.className='practiceResult'
+  rows.append(...$('output').childNodes)
+  result.open=true
+  result.querySelector('summary').focus({preventScroll:true})
+  $('goals').scrollIntoView({block:'nearest'})
+}
+
 const hintLimit=3
 function saveProgress(){
-  localStorage.setItem(key,JSON.stringify({step,ids,mode,historySQL,hintSteps,level}))
+  localStorage.setItem(key,JSON.stringify({step,ids,mode,historySQL,hintSteps,extraGoals,level}))
 }
 function showHint(open){
   const button=$('hintButton'), panel=$('hintSQL')
-  const used=hintSteps.includes(step)
+  const used=hintSteps.includes(taskIndex())
   const left=hintLimit-hintSteps.length
   button.disabled=!used && left<=0
   button.textContent=open?'Peida vihje':used?'Näita vihjet':'Kasuta vihjet'
   button.setAttribute('aria-expanded',String(open))
   $('hintCount').textContent='Vihjeid alles '+left+' / '+hintLimit
   panel.hidden=!open
-  panel.textContent=open?sqlHint(recipe(guests,mode)[step].sql):''
+  panel.textContent=open?sqlHint(recipe(guests,mode)[taskIndex()].sql):''
 }
 $('hintButton').onclick=()=>{
-  if(!hintSteps.includes(step)){
+  if(!hintSteps.includes(taskIndex())){
     if(hintSteps.length>=hintLimit)return
-    hintSteps.push(step)
+    hintSteps.push(taskIndex())
     saveProgress()
   }
   showHint($('hintSQL').hidden)
 }
 
 function showInstructions(){
-  const {goal,tags}=recipe(guests,mode)[step]
-  const {steps,challenge}=instructionsFor(step,guests,mode)
-  $('goal').textContent=level==='hard'?challenge:goal
+  const {goal,tags}=recipe(guests,mode)[taskIndex()]
+  const {steps,challenge}=instructionsFor(taskIndex(),guests,mode)
+  $('goal').textContent=(practice?practicePrompt(practice)+' ':'')+(level==='hard'?challenge:goal)
   $('guide').replaceChildren()
   $('tags').replaceChildren()
   $('guide').hidden=level!=='easy'
@@ -282,14 +342,17 @@ function render(){
   guests=ids.map(id=>catalog.find(g=>g.id===id))
   kitchen()
   progress()
-  showUsage(historySQL,step,step===phases.at(-1)[0])
+  showUsage(historySQL,step,step===phases.at(-1)[0],extraGoals)
   if(step===15){
     document.querySelector('.hero p').textContent='Mõlemad tellimused on täidetud. Tööpäev on läbi!'
     return ending()
   }
+  renderTask()
+}
+function renderTask(){
   showHint(false)
-  const {title,related}=recipe(guests,mode)[step]
-  $('number').textContent='ÜLESANNE '+String(step+1).padStart(2,'0')+' / 15 · '+levelNames[level].toUpperCase()
+  const {title,related}=recipe(guests,mode)[taskIndex()]
+  $('number').textContent=practice?'LISAÜLESANNE · '+practice+' · SAMM '+(taskIndex()+1):'ÜLESANNE '+String(step+1).padStart(2,'0')+' / 15 · '+levelNames[level].toUpperCase()
   $('title').textContent=title
   showInstructions()
   $('schema').replaceChildren()
@@ -309,7 +372,7 @@ function feedback(text,style=''){
   $('feedback').className=style
 }
 function execute(sql,preview=false){
-  if(busy||!catalog.length)return
+  if(busy||!catalog.length||(step===15&&!practice))return
   busy=true
   $('try').disabled=$('run').disabled=true
   $('menu').hidden=true
@@ -325,7 +388,7 @@ function execute(sql,preview=false){
     feedback('Päringu täitmine…')
     timer=setTimeout(()=>finish({error:'Päringu täitmine võttis üle viie sekundi.'}),5000)
   }
-  worker.postMessage({step,guests,mode,sql,preview})
+  worker.postMessage({step:taskIndex(),guests,mode,sql,preview})
   function finish({error,ok,hint,columns,values,changes}){
     clearTimeout(timer)
     worker.terminate()
@@ -345,9 +408,10 @@ function execute(sql,preview=false){
     if(preview==='trial')return feedback('Katse õnnestus. Mänguseis ei muutunud. Lahenduse kontrollimiseks vajuta „Käivita päring“.')
     if(preview)return feedback(sql)
     if(hint)return feedback(hint,'error')
-    if(!ok)return feedback(!recipe(guests,mode)[step].write?'Kontrolli veerge, ridu ja tingimusi. Proovi uuesti.':'Soovitud muudatus jäi tegemata. Eelmine mänguseis on taastatud.','error')
-    feedback('✓ Õige! '+recipe(guests,mode)[step].success,'success')
+    if(!ok)return feedback(!recipe(guests,mode)[taskIndex()].write?'Kontrolli veerge, ridu ja tingimusi. Proovi uuesti.':'Soovitud muudatus jäi tegemata. Eelmine mänguseis on taastatud.','error')
     const used=usedFeatures(sql)
+    if(practice)return finishPractice(used)
+    feedback('✓ Õige! '+recipe(guests,mode)[step].success,'success')
     if(used.length)add($('output'),'p','Selles lahenduses: '+used.join(' · '))
     nextActions(used)
     $('next').scrollIntoView({block:'nearest'})
@@ -369,7 +433,7 @@ function nextActions(used){
       step++
       saveProgress()
       render()
-      if(!input.isConnected){
+      if(step===15){
         document.querySelector('.ending').scrollIntoView({block:'start'})
         return
       }

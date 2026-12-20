@@ -95,7 +95,16 @@ Numbrid vastavad ülesande kohustuslikule loetelule. Tabel näitab, kuidas kasut
 
 Ava mängulehe lõpus **„SQL-i võimalused“**, et vaadata, milliseid võtteid oled kinnitatud lahendustes kasutanud ja millistes ülesannetes. Tööpäeva lõpus avaneb ülevaade automaatselt. Brauser salvestab võtete nimed, kuid päringute teksti ei salvesta.
 
-Mäng aktsepteerib samaväärseid lahendusi. Näiteks kui eemaldad kordused käsuga `GROUP BY`, võib lahendus olla õige ka siis, kui `DISTINCT` jääb loenduril märkimata. Kõigi 18 võimaluse kasutamine ei ole mängu lõpetamise eeltingimus.
+### Tööpäeva tulemus ja õpieesmärgid
+
+- **15/15 ülesannet** tähendab, et tööpäev on läbi. Kokkuvõttes näed teenindusaega ja tulu.
+- **18/18 SQL-i võimalust** tähendab, et oled saavutanud kõik õpieesmärgid.
+
+Mäng aktsepteerib samaväärseid lahendusi. Näiteks kui eemaldasid 6. ülesandes kordused käsuga `GROUP BY`, võid tööpäeva lõpetada ka siis, kui `DISTINCT` on veel proovimata.
+
+Vali kokkuvõttes puuduv võte ja lahenda vastav ülesanne uuesti. Lisaülesanne kasutab selle sammu algseid andmeid. Vajuta **„Käivita päring“**. Arvesse läheb õige tulemusega lahendus, mis kasutab valitud võtet. Kui kasutad samas lahenduses veel mõnda puuduvat võtet, läheb ka see arvesse. Katsetamine ja tabelite vaatamine loendurit ei muuda.
+
+Lisaülesannete tulemused säilivad lehe värskendamisel. Tööpäeva aeg, tulu ja tellimused jäävad samaks. Ülevaates näed lisaülesandega saavutatud eesmärkide juures märget „Lisaülesanne“.
 
 ## Ekraanipildid
 
@@ -111,7 +120,8 @@ Pildid pärinevad kahest automatiseeritud läbimängust Microsoft Edge’is kesk
 | 12. ülesanne | [Teenindusviiside ajakulu ja tulu võrdlus](pildid/12.png) |
 | 14. ülesanne | [Tellimuste oleku muutmine](pildid/14.png) |
 | Esimene lõpp | [Liisi ja Rasmuse õhtusöök saalis](pildid/15-saal.png) |
-| Teine lõpp | [Liisi ja Eva tellimused kaasa](pildid/15-kaasa.png) |
+| Teine lõpp | [Liisi ja Eva tellimused on täidetud, kaks SQL-i võtet on veel proovimata](pildid/lisa.png) |
+| Pärast lisaülesandeid | [Kõik 18 õpieesmärki on saavutatud](pildid/15-kaasa.png) |
 
 ## Andmebaas ja käivitamine
 

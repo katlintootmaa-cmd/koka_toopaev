@@ -63,6 +63,18 @@ async function test(){
   assert.deepEqual(used('SELECT * FROM road LEFT JOIN tellimused ON id=roog_id'),['SELECT','FROM','Võrdlused'])
   assert.deepEqual(used("SELECT 'it''s DISTINCT', COUNT (*) FROM road GROUP /* note */ BY id"),['SELECT','FROM','COUNT','GROUP BY'])
   assert.equal(new Set(tasks.flatMap(t=>used(t.sql))).size,18)
+  assert(!used("SELECT nimi FROM tarvikud WHERE nimi LIKE 'karp'").includes('LIKE'))
+  assert(used("SELECT nimi FROM tarvikud WHERE nimi LIKE 'salv%'").includes('LIKE'))
+  const missing=(history,extra=[])=>Array.from(tracker.remainingGoals(history,extra))
+  const allGoals=missing([])
+  assert.equal(allGoals.length,18)
+  const alternative=tasks.map(t=>used(t.sql))
+  alternative[5]=used('SELECT roog_id FROM tellimused WHERE klient_id IN (1,2) GROUP BY roog_id -- DISTINCT')
+  alternative[7]=used("SELECT nimi,varu FROM tarvikud WHERE nimi IN ('taldrik','karp')")
+  assert.deepEqual(missing(alternative),['DISTINCT','OR'])
+  assert.deepEqual(missing(alternative,['DISTINCT']),['OR'])
+  assert.deepEqual(missing(alternative,['DISTINCT','OR']),[])
+  const practiceSteps=vm.runInContext('practiceSteps',tracker)
   const winners=new Set()
   let games=0,steps=0,withoutMain=false
   for(const a of customers)for(const b of customers){
@@ -75,6 +87,12 @@ async function test(){
       const dishes=guests.flatMap(g=>g.dishes)
       if(!dishes.some(d=>d.liik==='pearoog'))withoutMain=true
       assert.equal(tasks.length,15)
+      for(const name of allGoals){
+        const index=practiceSteps[name]-1
+        const sql=tasks[index].sql
+        assert(used(sql).includes(name),name)
+        assert(tracker.practicePrompt(name).length>0)
+      }
       const db=new SQL.Database()
       db.run(seed)
       for(const [i,t] of tasks.entries()){

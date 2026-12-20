@@ -110,7 +110,14 @@ h1{font-size:32px}
 .guests button[aria-pressed=true]{background:#e2f0db;border-color:#164b3c;box-shadow:inset 4px 0 #164b3c}
 .guests button[aria-pressed=true] b:before{content:'✓ '}
 #next .primary{white-space:normal;text-align:left}
-.ending{grid-column:1/-1;border-top:6px solid var(--green)}
+.grid[hidden]{display:none}
+#goals{padding:16px;margin:18px 0;background:#f0f5eb;border-radius:12px}
+#goals p:last-child{margin-bottom:0}
+.practiceChoices{display:flex;flex-wrap:wrap;gap:8px}
+.practiceResult{overflow:auto;max-height:200px}
+#goals details{margin-top:12px}
+.ending .restart{border:1px solid #b4cabb;color:var(--green)}
+.ending{margin-bottom:16px;border-top:6px solid var(--green)}
 .ending.kaasa{border-color:var(--red)}
 .ending p{margin:8px 0 15px}
 #bar{gap:3px}

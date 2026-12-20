@@ -14,6 +14,7 @@ function usedFeatures(sql){
     if(['=','==','!=','<>','<','>','<=','>='].includes(t)){
       if(!target||t!=='=')found.add('Võrdlused')
     }
+    if(t==='LIKE'&&next?.startsWith("'")&&!/[%_]/.test(next)&&tokens[i+2]!=='|')continue
     if(t==='JOIN'&&!['LEFT','RIGHT','FULL','CROSS','OUTER','NATURAL'].includes(prev)){
       let depth=0
       for(let j=i+1;j<tokens.length;j++){
@@ -33,7 +34,25 @@ function usedFeatures(sql){
   return features.filter(f=>found.has(f))
 }
 
-function showUsage(history,step,finished){
+// Each goal points to a task whose reference solution demonstrates it.
+const practiceSteps={
+  SELECT:1,FROM:1,DISTINCT:6,WHERE:6,Võrdlused:7,AND:7,OR:8,IN:6,LIKE:7,
+  'ORDER BY':2,LIMIT:2,'INNER JOIN':9,COUNT:3,SUM:10,'GROUP BY':3,
+  INSERT:4,UPDATE:11,DELETE:15
+}
+function remainingGoals(history,extra){
+  const done=new Set([...history.flat(),...extra])
+  return features.filter(name=>!done.has(name))
+}
+function practicePrompt(name){
+  if(name==='Võrdlused')return 'Võrdle laoseisu nõutud kogusega, kasutades võrdlusmärki (nt >=).'
+  if(name==='LIKE')return 'Kasuta tekstimustri otsimiseks LIKE ja metamärki % või _.'
+  if(name==='INNER JOIN')return 'Ühenda tabelid tingimusega INNER JOIN … ON.'
+  if(name==='COUNT'||name==='SUM')return 'Kasuta funktsiooni '+name+'.'
+  return 'Kasuta lahenduses märksõna '+name+'.'
+}
+
+function showUsage(history,step,finished,extra=[]){
   const grid=$('usageList')
   grid.replaceChildren()
   let total=0
@@ -41,13 +60,13 @@ function showUsage(history,step,finished){
     const steps=[]
     history.forEach((used,i)=>{if(used?.includes(name))steps.push(i+1)})
     const item=add(grid,'li','')
-    if(steps.length){item.className='used';total++}
+    if(steps.length||extra.includes(name)){item.className='used';total++}
     add(item,'b',(steps.length?'✓ ':'○ ')+name)
-    add(item,'span',steps.length?'Sammud: '+steps.join(', '):'Proovimata')
+    add(item,'span',steps.length?'Sammud: '+steps.join(', '):extra.includes(name)?'Lisaülesanne':'Proovimata')
   }
   $('usageScore').textContent=total+' / '+features.length
-  $('usageNote').textContent=history.filter(Boolean).length<step
+  $('usageNote').textContent=!finished&&history.filter(Boolean).length<step
     ? 'Varasemate salvestatud sammude SQL ei ole teada. Täieliku ülevaate saad uues mängus.'
-    : total===features.length?'Kõik 18 võimalust on kasutatud!':'Arvesse lähevad kinnitatud lahendused. Ka teistsugune õige lahendus viib edasi.'
+    : total===features.length?'Kõik 18 võimalust on kasutatud!':finished?'Puuduvaid võtteid saad harjutada kokkuvõtte juures.':'Arvesse lähevad kinnitatud lahendused. Ka teistsugune õige lahendus viib edasi.'
   if(finished)$('usage').open=true
 }
