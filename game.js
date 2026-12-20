@@ -180,7 +180,7 @@ function execute(sql,preview=false){
   $('next').replaceChildren()
   $('output').replaceChildren()
   feedback('Päring on pooleli…')
-  const worker=new Worker('worker.js?v=try31')
+  const worker=new Worker('worker.js?v=distinct32')
   let timer=setTimeout(()=>finish({error:'Andmebaasi laadimine võttis liiga kaua aega. Proovi uuesti.'}),30000)
   worker.onerror=()=>finish({error:'SQLite ei käivitunud. Ava mäng veebiserveri kaudu.'})
   worker.onmessage=e=>{
@@ -270,7 +270,7 @@ function nextActions(){
 }
 
 function loadMenu(){
-  const worker=new Worker('worker.js?v=try31')
+  const worker=new Worker('worker.js?v=distinct32')
   $('try').disabled=$('run').disabled=true
   feedback('Laadin köögi andmeid…')
   function fail(){

@@ -41,6 +41,16 @@ async function test(){
   assert.throws(()=>experiment('SELECT vale FROM kliendid'),/no such column/)
   assert.throws(()=>experiment('SELECT 1; SELECT 2'),/üks SQL-lause/)
   assert.equal(context.evaluate(SQL,seed,tasks,5,'SELECT COUNT(*) FROM jarjekord','',true).values[0][0],2)
+  for(const a of customers)for(const b of customers){
+    if(a.id===b.id)continue
+    const pairTasks=context.recipe([a,b])
+    const check=pairTasks[5].check
+    const plain='SELECT roog_id FROM tellimused WHERE klient_id IN ('+a.id+','+b.id+')'
+    const verify=sql=>context.evaluate(SQL,seed,pairTasks,5,sql,check).ok
+    assert(!verify(plain),'Ilma korduste eemaldamiseta: '+a.nimi+' ja '+b.nimi)
+    assert(verify(plain.replace('SELECT','SELECT DISTINCT')))
+    assert(verify(plain+' GROUP BY roog_id'))
+  }
   const winners=new Set()
   let games=0,steps=0,withoutMain=false
   for(const a of customers)for(const b of customers){
