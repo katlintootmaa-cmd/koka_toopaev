@@ -14,7 +14,7 @@ Sind ootab õhtune vahetus restoranis. Vali viie kliendi seast kaks, võta nende
 
 ## Raskusastmed
 
-Vali ülesande kohal raskusaste. Kergel tasemel saad sammhaaval juhised ja SQL-i märksõnad. Keskmisel tasemel näed vajalikke andmeid ja oodatud tulemust. Raskel tasemel otsustad ise, milliseid veerge ja SQL-i võtteid kasutada. Taset saad muuta ka ülesande lahendamise ajal. Sinu päring ja senised tulemused jäävad alles. Vaikimisi on valitud keskmine tase. Kõigil tasemetel on samad 15 ülesannet, kolm vihjet ja kaks võimalikku lõppu.
+Enne tööpäeva algust vali raskusaste ja vajuta nuppu „Alusta tööpäeva“. Kergel tasemel saad sammhaaval juhised ja SQL-i märksõnad. Keskmisel tasemel näed vajalikke andmeid ja oodatud tulemust. Raskel tasemel otsustad ise, milliseid veerge ja SQL-i võtteid kasutada. Tööpäeva jooksul raskusastet muuta ei saa. Uue taseme valimiseks vajuta „Alusta uuesti“. See kustutab senise mänguseisu. Kõigil tasemetel on samad 15 ülesannet, kolm vihjet ja kaks võimalikku lõppu.
 
 ## Mängujuhend
 
@@ -70,6 +70,7 @@ Numbrid viitavad ülesande 18 kohustuslikule punktile. Tabel kirjeldab üht läb
 
 Pildid pärinevad kahest automatiseeritud läbimängust Microsoft Edge’is.
 
+0. [Raskusastme valik](pildid/valik.png) näitab kolme võimalust enne tööpäeva algust.
 1. [Tööpäeva algus](pildid/00.png) näitab eesmärki, esimest ülesannet ja tühja redaktorit.
 2. [Klientide valik](pildid/03.png) näitab roogade arvu kliendi kohta ning Liisi ja Rasmuse valimist.
 3. [Salvrätid](pildid/07.png) näitab nime ja varu järgi otsimist.

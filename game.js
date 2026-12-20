@@ -6,12 +6,12 @@ const add=(parent,tag,text)=>{
   return el
 }
 const key='koka-toopaev-15-v1'
-let {step=0,ids=[],mode,historySQL=[],hintSteps=[],level='medium'}=JSON.parse(localStorage.getItem(key)||'{}')
+let {step=0,ids=[],mode,historySQL=[],hintSteps=[],level}=JSON.parse(localStorage.getItem(key)||'{}')
 let catalog=[], guests=[], busy=false
 const input=$('sql')
 $('help').onclick=()=>$('instructions').showModal()
 $('reset').onclick=()=>{
-  if(confirm('Kas taastada köögi algseis ja alustada esimesest ülesandest?')){
+  if(confirm('Kas kustutada praegune mänguseis ja valida uue tööpäeva raskusaste?')){
     localStorage.removeItem(key)
     location.reload()
   }
@@ -277,11 +277,6 @@ function showInstructions(){
     tags.split(' ').forEach(tag=>add($('tags'),'code',tag))
   }
 }
-$('difficulty').onchange=e=>{
-  level=e.target.value
-  saveProgress()
-  showInstructions()
-}
 
 function render(){
   guests=ids.map(id=>catalog.find(g=>g.id===id))
@@ -294,10 +289,8 @@ function render(){
   }
   showHint(false)
   const {title,related}=recipe(guests,mode)[step]
-  $('number').textContent='ÜLESANNE '+String(step+1).padStart(2,'0')+' / 15'
+  $('number').textContent='ÜLESANNE '+String(step+1).padStart(2,'0')+' / 15 · '+levelNames[level].toUpperCase()
   $('title').textContent=title
-  $('difficulty').disabled=false
-  for(const radio of $('difficulty').elements)radio.checked=radio.value===level
   showInstructions()
   $('schema').replaceChildren()
   $('all').replaceChildren()
@@ -421,7 +414,6 @@ function nextActions(used){
 }
 
 function loadMenu(){
-  $('difficulty').disabled=true
   const worker=new Worker('worker.js?v=use33')
   $('try').disabled=$('run').disabled=true
   feedback('Laadin köögi andmeid…')
@@ -442,4 +434,30 @@ function loadMenu(){
   }
   worker.postMessage({init:true})
 }
-loadMenu()
+const levelNames={easy:'Kerge',medium:'Keskmine',hard:'Raske'}
+function enterShift(){
+  $('start').remove()
+  $('levelName').textContent='　 /　 '+levelNames[level].toUpperCase()
+  $('reset').hidden=$('shift').hidden=$('progressArea').hidden=false
+  loadMenu()
+}
+
+// Older saves with progress but no difficulty used the standard instructions.
+if(step>0||hintSteps.length||Object.hasOwn(levelNames,level)){
+  if(!Object.hasOwn(levelNames,level))level='medium'
+  enterShift()
+}else{
+  const start=$('start')
+  start.reset()
+  start.hidden=false
+  start.onchange=()=>{$('begin').disabled=!start.elements.level.value}
+  start.onsubmit=e=>{
+    e.preventDefault()
+    const choice=start.elements.level.value
+    if(!Object.hasOwn(levelNames,choice))return
+    level=choice
+    saveProgress()
+    enterShift()
+    document.querySelector('.grid').scrollIntoView({block:'start'})
+  }
+}
