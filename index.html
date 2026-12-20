@@ -3,14 +3,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koka tööpäev · SQL-mäng</title>
-<link rel="stylesheet" href="style.css?v=start43">
-<header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 2-16 9 9 0 0 1 16 0 8 8 0 0 1 2 16v10H8zM8 26h20M14 22l-1-6m9 6 1-6"/></svg>Koka tööpäev</strong>
-<button id="help">?　Mängujuhend</button><button id="reset" hidden>↺　Alusta uuesti</button></nav></header>
+<link rel="stylesheet" href="style.css?v=hero44">
 <main>
 <section class="hero">
 <small>SQL-MÄNG　 /　 ÕHTUNE VAHETUS<span id="levelName"></span></small>
 <h1>Koka tööpäev</h1>
 <p>Sind ootab õhtune vahetus restoranis. Vali viie kliendi seast kaks, võta nende tellimused vastu ja valmista soovitud road. Lahenda 15 SQL-ülesannet ning otsusta, kas serveerida road saalis või pakkida need kaasa. Püüa teenindada mõlemat klienti õigel ajal ja teenida võimalikult palju tulu.</p>
+<div class="gameActions">
+  <button id="help" aria-haspopup="dialog" aria-controls="instructions"><span aria-hidden="true">?</span> Mängujuhend</button>
+  <button id="reset" hidden><span aria-hidden="true">↺</span> Alusta uuesti</button>
+</div>
 <div id="progressArea" hidden><div class="progress"><b id="score"></b><span id="phase"></span></div><div id="bar" role="progressbar" aria-label="Tööpäeva edenemine" aria-valuenow="0"></div></div>
 <div class="courses"><img data-id="1" src="salat.svg" alt="Caprese salat"><img data-id="2" src="lasanje.svg?v=shift1" alt="Lasanje"><img data-id="3" src="kreem.svg" alt="Marjakreem"></div>
 </section>

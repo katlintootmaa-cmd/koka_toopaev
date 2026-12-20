@@ -1,15 +1,11 @@
 *{box-sizing:border-box}
 :root{--green:#164b3c;--red:#b83820;--line:#e4e1d7}
 body{margin:0;color:#203a31;background:#f7f6ef;font:16px/1.5 "Open Sans",sans-serif}
-nav,main{width:min(1120px,93%);margin:auto}
-header{background:var(--green);color:white}
-nav,strong,.row,.progress,#next,#tags{display:flex;align-items:center;gap:12px}
-nav{height:74px}
-strong,h1,h2{font-family:Georgia,"Times New Roman",serif}
-strong{font-size:26px;margin-right:auto}
+main{width:min(1120px,93%);margin:auto}
+.row,.progress,#next,#tags{display:flex;align-items:center;gap:12px}
+h1,h2{font-family:Georgia,"Times New Roman",serif}
 button,summary{cursor:pointer;color:inherit;font:inherit;font-size:14px;font-weight:600;background:none;border:none;padding:8px 12px;border-radius:8px}
 button:hover,summary:hover{background:#e8ede7;color:var(--green)}
-#reset{border:1px solid #ffffff65}
 .hero,article,dialog{border-radius:18px;border:1px solid var(--line);background:#fff;padding:26px;box-shadow:0 3px 6px #32382506}
 .hero{margin:26px 0 22px;position:relative;overflow:hidden;padding:28px 36px;background:#ffedc9;border-color:#efdeb9}
 .hero img{height:100%;width:46%;object-fit:cover;position:absolute;right:0;top:0}
@@ -17,6 +13,12 @@ small{color:var(--red);font-weight:bold;font-size:12px;letter-spacing:1.6px}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(38px,5vw,62px);letter-spacing:-2px;line-height:1.14;margin:4px 0;color:var(--green)}
 .hero p{width:55%}
+.gameActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1;width:fit-content}
+.gameActions button{background:#fffaf0;color:var(--green);border:1px solid #d6c6a9}
+.gameActions button:hover{background:#fff;border-color:var(--green)}
+.gameActions span{display:inline-block;margin-right:4px;font-size:16px;line-height:1}
+#help span{border:1.5px solid;border-radius:50%;width:16px;font-size:12px;line-height:14px}
+@media(max-width:720px){.gameActions button{font-size:13px;padding:9px 7px}.gameActions span{margin-right:1px}}
 .progress,#bar{width:47%;font-size:13px;justify-content:space-between}
 .progress{margin:22px 0 8px}
 #bar{display:flex;gap:5px}
@@ -75,9 +77,6 @@ dialog::backdrop{background:#0b211aaa}
 .hero p,.progress,#bar{width:62%}
 }
 @media(max-width:600px){
-nav{gap:0;flex-wrap:wrap;height:auto;padding:10px 0}
-strong{width:100%;font-size:21px}
-nav button{padding:6px;font-size:13px;margin:6px 6px 0 0}
 .hero,article,.editor{padding:17px}
 .hero{margin:14px 0}
 .hero img{top:-5px;height:95px;width:36%}
