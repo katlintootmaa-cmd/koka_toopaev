@@ -1,17 +1,24 @@
-CREATE TABLE tellimused(id INTEGER PRIMARY KEY, laud INTEGER, roog TEXT, portsjonid INTEGER, olek TEXT);
-INSERT INTO tellimused VALUES
- (1,7,'lasanje',2,'ootel'),(2,2,'risoto',1,'ootel'),(3,7,'lasanje',4,'ootel'),
- (4,7,'tiramisu',3,'ootel'),(5,3,'lasanje',1,'ootel');
-CREATE TABLE sahver(id INTEGER PRIMARY KEY, nimi TEXT, liik TEXT, grammid INTEGER);
-INSERT INTO sahver VALUES
- (1,'lasanjeplaadid','pasta',350),(2,'lasanjeplaadid','pasta',120),
- (3,'spagetid','pasta',500),(4,'või','kaste',50),(5,'jahu','kaste',50),
- (6,'piim','kaste',600),(7,'veisehakkliha','täidis',450),(8,'sibul','täidis',80),
- (9,'mozzarella','juust',220),(10,'parmesan','juust',80),(11,'feta','juust',130);
-CREATE TABLE sordid(id INTEGER PRIMARY KEY, nimi TEXT, kraadid INTEGER, minutid INTEGER);
-INSERT INTO sordid VALUES (1,'Roma',180,40),(2,'Kirss',200,30),(3,'Ploom',190,35);
-CREATE TABLE tomatid(id INTEGER PRIMARY KEY, sort_id INTEGER REFERENCES sordid(id), grammid INTEGER);
-INSERT INTO tomatid VALUES (1,2,300),(2,1,400),(3,3,200),(4,1,300),(5,2,300);
-CREATE TABLE vorm(laud INTEGER PRIMARY KEY, sort_id INTEGER REFERENCES sordid(id), portsjonid INTEGER);
-CREATE TABLE ahjud(id INTEGER PRIMARY KEY, kraadid INTEGER, minutid INTEGER);
-INSERT INTO ahjud VALUES (1,0,0),(2,160,20);
+CREATE TABLE kliendid(id INTEGER PRIMARY KEY, nimi TEXT, ooteaeg INTEGER);
+INSERT INTO kliendid VALUES
+ (1,'Liis',24),(2,'Rasmus',36),(3,'Mari',32),(4,'Oskar',38),(5,'Eva',27);
+
+CREATE TABLE road(id INTEGER PRIMARY KEY, liik TEXT, nimi TEXT, hind INTEGER, minutid INTEGER, koostis TEXT, varu INTEGER);
+INSERT INTO road VALUES
+ (1,'eelroog','Caprese salat',6,4,'kirsstomat, mozzarella ja basiilik',3),
+ (2,'pearoog','Lasanje',14,12,'pastaplaadid, lihakaste ja parmesan',2),
+ (3,'magustoit','Marjakreem',5,3,'vaarikad ja kohupiim',3);
+
+CREATE TABLE tellimused(
+ klient_id INTEGER REFERENCES kliendid(id),
+ roog_id INTEGER REFERENCES road(id),
+ olek TEXT DEFAULT 'ootel',
+ PRIMARY KEY(klient_id,roog_id)
+);
+INSERT INTO tellimused(klient_id,roog_id) VALUES
+ (1,1),(1,3),(2,2),(2,3),(3,1),(3,2),(4,1),(4,2),(4,3),(5,2);
+
+CREATE TABLE jarjekord(klient_id INTEGER PRIMARY KEY REFERENCES kliendid(id));
+CREATE TABLE tarvikud(id INTEGER PRIMARY KEY, nimi TEXT, viis TEXT, varu INTEGER);
+INSERT INTO tarvikud VALUES
+ (1,'taldrik','saal',6),(2,'karp','kaasa',6),
+ (3,'salvrätt','mõlemad',12),(4,'salvrätihoidja','saal',1),(5,'kott','kaasa',2);
