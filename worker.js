@@ -1,5 +1,5 @@
-importScripts('vendor/sql-wasm.js','recipe.js?v=kitchen2')
-const ready = Promise.all([initSqlJs({locateFile:file=>'vendor/'+file}),fetch('kitchen.sql').then(r=>r.text())])
+importScripts('vendor/sql-wasm.js','recipe.js?v=shift1')
+const ready = Promise.all([initSqlJs({locateFile:file=>'vendor/'+file}),fetch('kitchen.sql?v=shift1').then(r=>r.text())])
 
 // Compare multisets, preserving duplicates. Only the ranking needs row order.
 function matches(rows,expected,ordered) {
@@ -16,32 +16,31 @@ function matches(rows,expected,ordered) {
   return tryColumns([],expected[0].map((_,i)=>i))
 }
 function snapshot(db) {
-  return JSON.stringify(Object.keys(tables).map(t=>db.exec('SELECT * FROM '+t+' ORDER BY 1')))
+  return JSON.stringify(Object.keys(tables).map(t=>db.exec('SELECT * FROM '+t+' ORDER BY '+(t==='tellimused'?'1,2':'1'))))
 }
-// Keep the task constraints fixed but change the rows that determine the answer.
-const checks = [
-  "INSERT INTO tellimused VALUES (10,7,'supp',1,'ootel'),(11,7,'supp',2,'ootel')",
-  "INSERT INTO tellimused VALUES (10,7,'lasanje',3,'ootel'),(11,5,'lasanje',1,'ootel')",
-  "UPDATE sahver SET grammid=299 WHERE id=1; INSERT INTO sahver VALUES (20,'lasanje roheline','pasta',300),(21,'minilasanje','pasta',400)",
-  "INSERT INTO sahver VALUES (20,'sool','kaste',3),(21,'õli','täidis',10),(22,'mesi','muu',100)",
-  "UPDATE sahver SET grammid=grammid+5; INSERT INTO sahver VALUES (20,'gouda','juust',95)",
-  "INSERT INTO tomatid VALUES (20,3,750),(21,2,160)",
-  "INSERT INTO vorm VALUES (8,3,2)",
-  "INSERT INTO tomatid VALUES (20,1,25),(21,2,25),(22,3,25)",
-  "INSERT INTO ahjud VALUES (3,0,0)",
-  "INSERT INTO tellimused VALUES (10,7,'lasanje',1,'ootel'),(11,8,'lasanje',1,'ootel'),(12,7,'supp',1,'ootel')"
-]
+function catalog(SQL,seed){
+  const db=new SQL.Database()
+  db.run(seed)
+  function rows(query){
+    const {columns,values}=db.exec(query)[0]
+    return values.map(row=>Object.fromEntries(columns.map((key,i)=>[key,row[i]])))
+  }
+  const guests=rows('SELECT * FROM kliendid ORDER BY id')
+  for(const g of guests)g.dishes=rows('SELECT r.* FROM road r JOIN tellimused t ON r.id=t.roog_id WHERE t.klient_id='+g.id+' ORDER BY r.id')
+  db.close()
+  return guests
+}
 function evaluate(SQL,seed,tasks,step,sql,extra=''){
     const db=new SQL.Database()
     db.run(seed)
-    if(extra) db.run(extra)
-    for(let i=6;i<step;i++) db.run(tasks[i][4])
-    const goal=tasks[step][4]
+    for(const t of tasks.slice(0,step))if(t.write)db.run(t.sql)
+    if(extra)db.run(extra)
+    const goal=tasks[step].sql
     const before=db.export()
     const trial=new SQL.Database(before)
     trial.run('PRAGMA foreign_keys=ON')
     const expected=db.exec(goal)[0]
-    const changed=step>=6
+    const changed=tasks[step].write
     const target=changed && snapshot(db)
     if(!changed) trial.run('PRAGMA query_only=ON')
     let result, count=0
@@ -57,19 +56,20 @@ function evaluate(SQL,seed,tasks,step,sql,extra=''){
     if(!result) throw Error('Kirjuta SQL-lause.')
     const changes=trial.getRowsModified()
     const ok=changed ? changes===db.getRowsModified() && snapshot(trial)===target
-                     : matches(result.values,expected.values,step===5)
+                     : matches(result.values,expected.values,tasks[step].ordered)
     trial.close()
     db.close()
     return {ok,...result,changes}
 }
-onmessage=async ({data:{sql,step,sort,oven,preview}})=>{
+onmessage=async ({data:{sql,step,guests,mode,preview,init}})=>{
   try {
     const [SQL,seed]=await ready
+    if(init)return postMessage({catalog:catalog(SQL,seed)})
     postMessage({started:true})
-    const tasks=recipe(sort,oven)
+    const tasks=recipe(guests,mode)
     const result=evaluate(SQL,seed,tasks,step,sql)
     if(result.ok && !preview){
-      try { result.ok=evaluate(SQL,seed,tasks,step,sql,checks[step]).ok }
+      try { result.ok=evaluate(SQL,seed,tasks,step,sql,tasks[step].check).ok }
       catch { result.ok=false }
       if(!result.ok) result.hint='Tulemus sobib siin, kuid teistsuguste andmetega mitte. Kontrolli tingimusi ja kasuta tabeli väärtusi.'
     }
