@@ -112,7 +112,7 @@ function execute(sql,preview=false){
   $('next').replaceChildren()
   $('output').replaceChildren()
   feedback('Päring on pooleli…')
-  const worker=new Worker('worker.js?v=db1bca5')
+  const worker=new Worker('worker.js?v=kitchen2')
   const timer=setTimeout(()=>finish({error:'Päringu täitmine võttis üle viie sekundi.'}),5000)
   worker.onerror=()=>finish({error:'SQLite ei käivitunud. Ava mäng veebiserveri kaudu.'})
   worker.onmessage=e=>finish(e.data)
