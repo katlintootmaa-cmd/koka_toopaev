@@ -25,13 +25,13 @@ function render(){
   for(let i=0;i<10;i++) add($('bar'),'i','').className=i<step?'filled':i===step?'current':''
   if(done){
     document.querySelector('h1').textContent='Valmis!'
-    document.querySelector('.hero p').textContent='Laud 7 sai kõik kuus portsjonit. Tööpäev on läbi!'
+    document.querySelector('.hero p').textContent='Kõik kuus portsjonit jõudsid seitsmendasse lauda. Tööpäev on läbi!'
     document.querySelector('.grid').replaceChildren()
     const card=add(document.querySelector('.grid'),'article','')
     card.style.gridColumn='1/-1'
     add(card,'small','10 / 10　 ·　 TÖÖPÄEV LÕPETATUD')
     add(card,'h2','Head isu, laud 7!')
-    add(card,'p',sort===1?'Valmistasid 700 g Roma tomatitega lasanje. Ahjus 180 °C juures 40 minutit.':'Valmistasid 600 g Kirss-tomatitega lasanje. Ahjus 200 °C juures 30 minutit.')
+    add(card,'p',sort===1?'Kasutasid 700 g sordi „Roma“ tomateid. Küpsetasid lasanjet 180 °C juures 40 minutit.':'Kasutasid 600 g sordi „Kirss“ tomateid. Küpsetasid lasanjet 200 °C juures 30 minutit.')
     const again=add(card,'button','Mängi uuesti')
     again.className='primary'
     again.onclick=$('reset').onclick
@@ -71,9 +71,9 @@ function execute(sql,preview=false){
   $('menu').hidden=true
   $('next').replaceChildren()
   $('output').replaceChildren()
-  feedback('Päring töötab…')
-  const worker=new Worker('worker.js')
-  const timer=setTimeout(()=>finish({error:'Päring ületas 5 sekundi piiri.'}),5000)
+  feedback('Päring on pooleli…')
+  const worker=new Worker('worker.js?v=db1bca5')
+  const timer=setTimeout(()=>finish({error:'Päringu täitmine võttis üle viie sekundi.'}),5000)
   worker.onerror=()=>finish({error:'SQLite ei käivitunud. Ava mäng veebiserveri kaudu.'})
   worker.onmessage=e=>finish(e.data)
   worker.postMessage({step,sort,sql})

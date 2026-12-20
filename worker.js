@@ -1,4 +1,4 @@
-importScripts('vendor/sql-wasm.js','recipe.js')
+importScripts('vendor/sql-wasm.js','recipe.js?v=db1bca5')
 const ready = Promise.all([initSqlJs({locateFile:file=>'vendor/'+file}),fetch('kitchen.sql').then(r=>r.text())])
 
 // Compare multisets, preserving duplicates. Only the ranking needs row order.
@@ -38,7 +38,7 @@ onmessage=async ({data:{sql,step,sort}})=>{
       if(++count>1) throw Error('Käivita korraga üks SQL-lause.')
       const columns=stmt.getColumnNames(), values=[]
       while(stmt.step()){
-        if(values.length>=500) throw Error('Üle 500 rea. Piira tulemust käsuga LIMIT.')
+        if(values.length>=500) throw Error('Tulemuses on üle 500 rea. Piira ridade arvu klausliga LIMIT.')
         values.push(stmt.get())
       }
       result={columns,values}

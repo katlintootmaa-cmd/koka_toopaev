@@ -1,20 +1,20 @@
 # Koka tööpäev
 
-Laud 7 ootab lasanjet. Sinu ülesanne on lugeda tellimused kokku, otsida koostisosad, valida tomatisort, täita vorm, uuendada laoseisu, seadistada ahi ja serveerida kuus portsjonit.
+Laua 7 külalised ootavad lasanjet. Loe tellimused kokku, otsi välja koostisosad ja vali tomatisort. Lao lasanje kihiti vormi, uuenda laoseisu, seadista ahi ja serveeri kuus portsjonit.
 
 ## Käivitamine
 
 [Mängi „Koka tööpäeva“](https://katlintootmaa.com/games/koka-toopaev/). Kohalikuks katsetamiseks käivita projekti kaustas `python3 -m http.server 8000 --bind 127.0.0.1` ja ava [kohalik mäng](http://127.0.0.1:8000/). Serveri jaoks kopeeri mängu veebifailid koos kaustaga `vendor` teele `/games/koka-toopaev/`. Ära avalda kausta `.git`.
 
-Mäng kasutab brauseris **SQLite 3.49.1** andmebaasi teegi sql.js 1.14.0 kaudu. Algandmed asuvad failis `kitchen.sql`. Kõik sõltuvused on kaasas.
+Mäng kasutab brauseris töötavat andmebaasisüsteemi **SQLite 3.49.1** ja teeki **sql.js 1.14.0**. Algandmed asuvad failis `kitchen.sql`. Kõik sõltuvused on kaasas.
 
 ## Kuidas mängida
 
 1. Loe ülesannet ja vaata vajalikke veerge. Tabeli nimel klõpsates saad selle sisu uurida.
 2. Kirjuta üks SQL-lause. Näiteks pakub redaktor alguses `SE` peale `SELECT`. Vali soovitus noolte ja Tabiga. Tekst kirjuta ülakomade vahele.
-3. Vajuta „Käivita päring” või Ctrl + Enter. Vaata tulemusi või SQLite’i veateadet. Saad uuesti proovida. Ühe päringu piir on 500 rida ja viis sekundit.
-4. Õige tulemuse järel vajuta „Järgmine samm”. Kuuendal sammul vali tulemuste põhjal tomatisort. Sellest sõltuvad vormi sisu, kasutatud varud, temperatuur ja aeg.
-5. Viimase päringu järel lõpeta tööpäev. „Alusta uuesti” taastab algseisu. Brauser mäletab kinnitatud samme ja valitud sorti.
+3. Vajuta „Käivita päring“ või Ctrl + Enter. Vaata tulemusi või SQLite’i veateadet. Saad uuesti proovida. Ühe päringu piir on 500 rida ja viis sekundit.
+4. Õige tulemuse järel vajuta „Järgmine samm“. Kuuendal sammul vali tulemuste põhjal tomatisort. Sellest sõltuvad vormi sisu, kasutatud varud, temperatuur ja aeg.
+5. Viimase päringu järel lõpeta tööpäev. „Alusta uuesti“ taastab algseisu. Brauser mäletab kinnitatud samme ja valitud sorti.
 
 Esimesel kuuel sammul saad andmeid lugeda. Mäng võrdleb tulemuse väärtusi ja kordusi, järjestust kontrollib ainult kuuendal sammul. Neljal viimasel sammul kontrollib mäng kõigi tabelite lõppseisu. Järgmise päringu jaoks taastab mäng kinnitatud seisu algandmetest ja retseptist. Võrdväärsed päringud sobivad, märksõnu eraldi ei hinnata.
 
