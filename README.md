@@ -2,7 +2,7 @@
 
 [Mängi brauseris](https://katlintootmaa.com/games/koka-toopaev/)
 
-Õhtuses vahetuses jõuad teenindada kaks klienti viiest. Sinu eesmärk on valmistada nende tellitud road ja anda mõlemad tellimused üle 20 SQL-sammuga. Proovi jõuda mõlema kliendi ooteaja sisse ja teenida võimalikult palju.
+Õhtuses vahetuses jõuad teenindada kaks klienti viiest. Sinu eesmärk on valmistada nende tellitud road ja anda mõlemad tellimused üle 15 SQL-sammuga. Proovi jõuda mõlema kliendi ooteaja sisse ja teenida võimalikult palju.
 
 | Klient | Eelroog · Caprese salat | Pearoog · lasanje | Magustoit · marjakreem | Ooteaeg |
 |---|:---:|:---:|:---:|---:|
@@ -18,13 +18,13 @@
 2. Kirjuta üks SQL-lause. `SE` pakub märksõna `SELECT` ja veeru järel `FR` märksõna `FROM`. Tabeli või selle aliase järel kirjuta punkt, et näha veerge. Vali nooleklahvidega ja kinnita Tabiga. Käivita päring nupust või klahvidega Ctrl + Enter.
    Nupp „Katseta“ käivitab ühe SQL-lause viimase kinnitatud seisu koopial, ka siis, kui soovid lugemisülesande ajal andmeid muuta. Näiteks saad käsuga `UPDATE kliendid SET ooteaeg = 60 WHERE id = 1 RETURNING nimi, ooteaeg` näha uut väärtust. Järgmisel katsel on algne väärtus tagasi. Katset ei hinnata lahendusena.
 3. Vaata tulemust või SQLite’i veateadet. Katsetamine ei kuluta mänguaega. Õige tulemuse järel kinnita samm. Kolmanda päringu järel vali kaks eri klienti. Valiku muutmiseks klõpsa valitud nimel uuesti.
-4. Lisa kliendid järjekorda, arvuta portsjonid ja tööaeg ning kontrolli tarvikuid. Valmista kummagi kliendi road eraldi. Iga portsjon vähendab vastava roa varu ühe võrra. Köögi inventar näitab koostisosi ja allesjäänud varusid.
-5. Pärast 16. sammu vali teenindusviis. Viimased neli SQL-lauset kontrollivad tarvikuid, kulutavad taldrikuid või karpe, muudavad tellimuste olekut ning eemaldavad teenindatud kliendid järjekorrast. Vajuta „Lõpeta tööpäev“.
+4. Lisa kliendid järjekorda, kontrolli tarvikuid ning arvuta esimese tellimuse valmistamisaeg. Valmista kummagi kliendi road eraldi. Iga portsjon vähendab vastava roa varu ühe võrra. Köögi inventar näitab koostisosi ja allesjäänud varusid.
+5. Pärast 12. sammu vali teenindusviis. Viimased kolm SQL-lauset kulutavad taldrikuid või karpe, muudavad tellimuste olekut ning eemaldavad teenindatud kliendid järjekorrast. Vajuta „Lõpeta tööpäev“.
 6. Brauser salvestab kinnitatud sammud ja valikud. „Alusta uuesti“ taastab algseisu.
 
 ## Kuidas edenemist jälgida
 
-Iga kinnitatud SQL-samm lisab 5%. Viis ikooni näitavad tööjärge klientide valimisest väljastamiseni. Oranž tähistab praegust etappi, roheline linnuke lõpetatud etappi. Kummagi kliendi tellimusel on oma riba. Viis lõiku tähistavad järjekorda lisamist, töö alustamist, koostisosade võtmist, roogade valmimist ja üleandmist. Valmis roogade pildid muutuvad värviliseks.
+Edenemisriba näitab, mitu sammu on 15-st tehtud. Viis ikooni näitavad tööjärge klientide valimisest väljastamiseni. Oranž tähistab praegust etappi, roheline linnuke lõpetatud etappi. Kummagi kliendi tellimusel on oma riba. Viis lõiku tähistavad järjekorda lisamist, töönimekirja koostamist, töö alustamist, roogade valmimist ja üleandmist. Valmis roogade pildid muutuvad värviliseks.
 
 ## Kaks lõppu
 
@@ -45,31 +45,31 @@ Numbrid viitavad ülesande 18 kohustuslikule punktile. Tabel kirjeldab üht läb
 
 | Samm | Tegevus | SQL |
 |---|---|---|
-| 1 | Klientide nimed ja ooteajad | 1 SELECT, 2 FROM |
-| 2 | Kaks suurimat tellimust | 13 COUNT, 15 GROUP BY, 10 ORDER BY, 11 LIMIT |
-| 3 | Tellitud road, hinnad ja ajad | 12 INNER JOIN koos ON-iga |
+| 1 | Klientide nimed ja tunnused | 1 SELECT, 2 FROM |
+| 2 | Kaks kõige lühema ooteajaga klienti | 10 ORDER BY, 11 LIMIT |
+| 3 | Roogade arv kliendi kohta | 13 COUNT, 15 GROUP BY |
 | 4–5 | Klientide lisamine järjekorda | 16 INSERT |
 | 6 | Valitud klientide erinevad road | 3 DISTINCT, 4 WHERE, 8 IN |
-| 7 | Ootel portsjonite arv ja müügitulu | 5 =, 6 AND, 12 INNER JOIN, 13 COUNT, 14 SUM |
-| 8 | Salvrättide otsing | 9 LIKE koos märgiga %, 5 >=, 6 AND |
-| 9 | Taldrikute või karpide varu | 7 OR |
-| 10 | Valmistamisaeg kokku | 14 SUM, 8 IN |
-| 11–13 ja 14–16 | Kummagi kliendi tellimuse alustamine, varu vähendamine ja valmimine | 17 UPDATE, 4 WHERE, 6 AND, 8 IN |
-| 17–19 | Tarvikute valik, kulutamine ja toidu üleandmine | 5 >=, 6 AND, 17 UPDATE |
-| 20 | Kahe kliendi eemaldamine järjekorrast | 18 DELETE koos WHERE ja IN-iga |
+| 7 | Salvrättide otsing | 9 LIKE koos märgiga %, 5 >=, 6 AND |
+| 8 | Taldrikute või karpide varu | 7 OR |
+| 9 | Tellitud roogade nimed | 12 INNER JOIN koos ON-iga |
+| 10 | Esimese kliendi roogade valmistamisaeg | 14 SUM, 8 IN |
+| 11–12 | Kummagi kliendi roogade valmistamine | 17 UPDATE, 4 WHERE, 8 IN |
+| 13–14 | Tarvikute kasutamine ja tellimuste üleandmine | 17 UPDATE, 5 = |
+| 15 | Kahe kliendi eemaldamine järjekorrast | 18 DELETE koos WHERE ja IN-iga |
 
 ## Läbimäng piltidel
 
 Pildid pärinevad kahest automatiseeritud läbimängust Microsoft Edge’is.
 
 1. [Tööpäeva algus](pildid/00.png) näitab eesmärki, esimest ülesannet ja tühja redaktorit.
-2. [Klientide valik](pildid/03.png) näitab tellimusi ning Liisi ja Rasmuse valimist.
-3. [Müügitulu](pildid/07.png) näitab nelja portsjoni koguhinda.
-4. [Köögi inventar](pildid/12.png) näitab Liisi roogade koostisosi ja varu vähendavat päringut.
-5. [Teenindusviis](pildid/16.png) võrdleb kahe lõpu ajakulu ja tulu.
-6. [Serveerimine](pildid/19.png) muudab nelja tellimusrea olekut.
-7. [Esimene lõpp](pildid/20-saal.png) näitab Liisi ja Rasmuse õhtusööki saalis.
-8. [Teine lõpp](pildid/20-kaasa.png) näitab teise läbimängu tulemust. Liis ja Eva said salati ning kaks marjakreemi kaasa.
+2. [Klientide valik](pildid/03.png) näitab roogade arvu kliendi kohta ning Liisi ja Rasmuse valimist.
+3. [Salvrätid](pildid/07.png) näitab nime ja varu järgi otsimist.
+4. [Köögi inventar](pildid/11.png) näitab Liisi roogade koostisosi ja varu vähendavat päringut.
+5. [Teenindusviis](pildid/12.png) võrdleb kahe lõpu ajakulu ja tulu.
+6. [Serveerimine](pildid/14.png) muudab nelja tellimusrea olekut.
+7. [Esimene lõpp](pildid/15-saal.png) näitab Liisi ja Rasmuse õhtusööki saalis.
+8. [Teine lõpp](pildid/15-kaasa.png) näitab teise läbimängu tulemust. Liis ja Eva said salati ning kaks marjakreemi kaasa.
 
 ## Kohalik käivitamine ja kontroll
 
@@ -77,4 +77,4 @@ Mäng kasutab brauseris **SQLite 3.49.1** andmebaasi teegi **sql.js 1.14.0** kau
 
 Iga katse algab eraldi andmebaasis viimasest kinnitatud seisust. Mäng võrdleb väärtusi ja kordusi, teises ülesandes ka järjestust. Muudatuste puhul kontrollib mäng kõigi tabelite lõppseisu. SQLite võib lugeda mõjutatuks ka read, mille väärtus jäi samaks. Seetõttu näidatakse ridade arvu tagasisidena. Õnnestunud päringut kontrollitakse veel muudetud andmetel. Ühe SQL-lause piir on 500 rida ja viis sekundit.
 
-Käivita `node test.cjs`, et kontrollida kümmet kliendipaari mõlema lõpuga, kokku 400 sammu. Test kasutab projekti enda SQLite’i teeki.
+Käivita `node test.cjs`, et kontrollida kümmet kliendipaari mõlema lõpuga, kokku 300 sammu. Test kasutab projekti enda SQLite’i teeki.
