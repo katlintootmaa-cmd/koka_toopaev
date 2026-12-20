@@ -136,6 +136,38 @@ function ending(){
   again.onclick=$('reset').onclick
 }
 
+const references={klient_id:'kliendid',roog_id:'road'}
+
+function schemaCard(parent,table,columns){
+  const card=add(parent,'div','')
+  card.className='schemaCard'
+  const head=add(card,'button','')
+  head.className='table'
+  head.setAttribute('aria-label','Vaata tabelit '+table)
+  head.onclick=()=>execute('SELECT * FROM '+table,true)
+  add(head,'b','▦ '+table)
+  add(head,'span','Vaata ridu')
+  const fields=add(card,'div','')
+  fields.className='fields'
+  for(const column of columns.split(' ')){
+    const target=references[column]
+    if(!target){
+      add(fields,'code',column)
+      continue
+    }
+    const link=add(fields,'button','')
+    link.className='relation'
+    link.title=table+'.'+column+' = '+target+'.id'
+    link.setAttribute('aria-label',table+'.'+column+' viitab veerule '+target+'.id. Vaata tabelit '+target)
+    const source=add(link,'code',column)
+    source.className='source'
+    add(link,'span','').className='arrow'
+    const destination=add(link,'code',target)
+    add(destination,'b','.id')
+    link.onclick=()=>execute('SELECT * FROM '+target,true)
+  }
+}
+
 function render(){
   guests=ids.map(id=>catalog.find(g=>g.id===id))
   kitchen()
@@ -156,13 +188,7 @@ function render(){
   document.querySelector('.grid details').open=false
   for(const [table,cols] of Object.entries(tables)){
     const parent=related.split(' ').includes(table)?$('schema'):$('all')
-    const b=add(parent,'button','')
-    b.className='table'
-    add(b,'b','▦  '+table)
-    add(b,'span',cols.split(' ').join(' · '))
-    if(cols.includes('klient_id'))add(b,'span','klient_id = kliendid.id')
-    if(cols.includes('roog_id'))add(b,'span','roog_id = road.id')
-    b.onclick=()=>execute('SELECT * FROM '+table,true)
+    schemaCard(parent,table,cols)
   }
   input.value=''
   $('output').replaceChildren()
