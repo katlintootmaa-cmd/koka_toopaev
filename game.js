@@ -9,7 +9,7 @@ const key='koka-toopaev-20-v1'
 let {step=0,ids=[],mode,historySQL=[]}=JSON.parse(localStorage.getItem(key)||'{}')
 let catalog=[], guests=[], busy=false
 const input=$('sql')
-$('help').onclick=()=>document.querySelector('dialog').showModal()
+$('help').onclick=()=>$('instructions').showModal()
 $('reset').onclick=()=>{
   if(confirm('Kas taastada köögi algseis ja alustada esimesest ülesandest?')){
     localStorage.removeItem(key)
@@ -137,6 +137,81 @@ function ending(){
 }
 
 const references={klient_id:'kliendid',roog_id:'road'}
+
+// The diagram and the task cards use the same column and relationship lists.
+function setupDiagram(){
+  const dialog=$('diagram')
+  const links=[]
+  const hint=$('joinHint').textContent
+  const svg=$('joins')
+  const shape=tag=>document.createElementNS(svg.namespaceURI,tag)
+  function select(selected){
+    for(const edge of links){
+      const on=edge===selected
+      edge.source.setAttribute('aria-pressed',String(on))
+      edge.line.classList.toggle('highlight',on)
+      edge.line.classList.toggle('muted',!!selected&&!on)
+    }
+    for(const node of dialog.querySelectorAll('.destination'))node.classList.remove('destination')
+    if(selected)selected.target.classList.add('destination')
+    $('joinHint').textContent=selected?selected.join:hint
+  }
+  function draw(){
+    if(!dialog.open)return
+    const box=svg.getBoundingClientRect()
+    for(const edge of links){
+      const from=edge.source.getBoundingClientRect()
+      const to=edge.target.getBoundingClientRect()
+      const x=from.right-box.left+2, y=from.top+from.height/2-box.top
+      const end=to.left-box.left-3
+      const dest=to.top+to.height/2-box.top+edge.offset
+      const bend=(end-x)*0.48
+      edge.path.setAttribute('d','M'+x+' '+y+' C'+(x+bend)+' '+y+' '+(end-bend)+' '+dest+' '+(end-5)+' '+dest)
+      edge.dot.setAttribute('cx',x)
+      edge.dot.setAttribute('cy',y)
+      edge.tip.setAttribute('transform','translate('+end+' '+dest+')')
+    }
+  }
+  for(const name of ['kliendid','road','jarjekord','tellimused','tarvikud']){
+    const card=add($(['kliendid','road'].includes(name)?'targets':'sources'),'section','')
+    add(card,'h3',name)
+    for(const field of tables[name].split(' ')){
+      const ref=references[field]
+      const row=add(card,ref?'button':'div','')
+      row.className='mapField'
+      row.id='field-'+name+'-'+field
+      add(row,'span',field)
+      if(field==='id'||ref)add(row,'b','PK')
+      if(!ref)continue
+      add(row,'b','FK')
+      const join=name+'.'+field+' = '+ref+'.id'
+      row.setAttribute('aria-label',name+'.'+field+' viitab veerule '+ref+'.id')
+      row.setAttribute('aria-pressed','false')
+      const line=shape('g'),path=shape('path'),dot=shape('circle'),tip=shape('path')
+      path.setAttribute('fill','none')
+      path.setAttribute('stroke','currentColor')
+      path.setAttribute('stroke-width',2.5)
+      dot.setAttribute('r',3.5)
+      tip.setAttribute('d','M0 0 L-9 -5 V5 Z')
+      line.append(path,dot,tip)
+      svg.append(line)
+      const edge={source:row,target:$('field-'+ref+'-id'),join,line,path,dot,tip,
+        offset:ref==='road'?0:name==='jarjekord'?-5:5}
+      links.push(edge)
+      row.onclick=()=>select(row.getAttribute('aria-pressed')==='true'?null:edge)
+    }
+    if(name==='tarvikud')add(card,'small','Eraldi tabel, seosed puuduvad')
+  }
+  const observer=new ResizeObserver(draw)
+  observer.observe($('map'))
+  $('openDiagram').onclick=()=>{
+    select(null)
+    dialog.showModal()
+    dialog.scrollTop=0
+    draw()
+  }
+}
+setupDiagram()
 
 function schemaCard(parent,table,columns){
   const card=add(parent,'div','')

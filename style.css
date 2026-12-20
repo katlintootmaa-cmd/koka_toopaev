@@ -182,3 +182,41 @@ h1{font-size:32px}
 #usageList li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#faf9f5}
 #usageList b{display:block;font: bold 14px/1.6 monospace}
 #usageList .used{background:#edf5e6;border-color:#cddfc5;color:var(--green)}
+
+.schemaTitle{flex-wrap:wrap;gap:6px}
+#openDiagram,#diagram form button{border:1px solid #b4cabb;color:var(--green);background:#eff6ed}
+#openDiagram{display:flex;gap:6px;align-items:center;font-size:13px;padding:7px 9px}
+#openDiagram:hover,#diagram form button:hover{background:#dae9db}
+#diagram{width:min(720px,96vw);max-width:96vw;max-height:94dvh;padding:0 22px 12px}
+#diagram form{position:sticky;top:0;background:white;z-index:2;padding:16px 0 10px}
+#diagramTitle{margin:0;font-size:27px}
+.keyGuide{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;align-items:center;margin-bottom:12px}
+.keyGuide b,.mapField b{background:#dcf0e2;color:#19533b;padding:2px 4px;border-radius:4px;font:bold 11px monospace}
+.keyGuide span+span b,.mapField b+b{background:#ffe5bd;color:#823d11}
+#map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20%;position:relative;padding:16px;border:1px solid #dfdfd1;border-radius:12px;background:radial-gradient(#deded3 .8px,transparent 1px) 0 0/14px 14px,#f8f8f2}
+#map>div{display:flex;flex-direction:column;gap:18px}
+#map section{border:1px solid #cedbcf;border-radius:10px;overflow:hidden;background:white;box-shadow:0 2px 4px #164b3c0c}
+#map h3{background:var(--green);color:white;padding:8px 12px;font:bold 16px monospace}
+#map .mapField{display:flex;width:100%;gap:4px;align-items:center;padding:5px 10px;min-height:31px;border-top:1px solid #eef0ea;border-radius:0;font:14px monospace}
+.mapField span{margin-right:auto}
+#map button{background:#fff5e3;color:#763910}
+#map button:hover,#map button[aria-pressed=true]{background:#ffdeaa}
+#map button:focus-visible{outline:2px solid #b83820;outline-offset:-2px}
+#map .destination{background:#d7eedc}
+#map small{display:block;font:12px/1.35 sans-serif;letter-spacing:0;padding:7px 10px;color:#51645c;background:#f1f5f0}
+#joins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#32765d;fill:currentColor}
+#joins .muted{opacity:.26}
+#joins .highlight{color:var(--red)}
+#diagram #joinHint{font:14px/1.5 monospace;overflow-wrap:anywhere;margin:12px 0 0;background:#edf3ec;border-radius:8px;padding:10px}
+@media(max-width:570px){
+  #diagram{padding:0 8px 8px}
+  #diagramTitle{font-size:21px}
+  #diagram form button{padding:6px}
+  #map{padding:5px;gap:13%}
+  #map>div{gap:12px}
+  #map h3{font-size:14px;padding:7px 5px}
+  #map .mapField{font-size:12px;padding:5px 3px;gap:2px}
+  .mapField b{font-size:9px;padding:2px}
+  #map small{font-size:11px;padding:6px}
+  #diagram #joinHint{font-size:12px}
+}
