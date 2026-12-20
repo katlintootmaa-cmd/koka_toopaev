@@ -11,12 +11,15 @@ Mäng kasutab brauseris töötavat andmebaasisüsteemi **SQLite 3.49.1** ja teek
 ## Kuidas mängida
 
 1. Loe ülesannet ja vaata vajalikke veerge. Tabeli nimel klõpsates saad selle sisu uurida.
-2. Kirjuta üks SQL-lause. Näiteks pakub redaktor alguses `SE` peale `SELECT`. Vali soovitus noolte ja Tabiga. Tekst kirjuta ülakomade vahele.
+2. Kirjuta üks SQL-lause. Näiteks pakub redaktor alguses `SE` peale `SELECT`. Pärast tabelinime või selle lühinime ja punkti (nt `t.`) pakub redaktor selle tabeli veerge. Vali soovitus noolte ja Tabiga. Tekst kirjuta ülakomade vahele.
 3. Vajuta „Käivita päring“ või Ctrl + Enter. Vaata tulemusi või SQLite’i veateadet. Saad uuesti proovida. Ühe päringu piir on 500 rida ja viis sekundit.
 4. Õige tulemuse järel vajuta „Järgmine samm“. Kuuendal sammul vali tulemuste põhjal tomatisort. Sellest sõltuvad vormi sisu, kasutatud varud, temperatuur ja aeg.
-5. Viimase päringu järel lõpeta tööpäev. „Alusta uuesti“ taastab algseisu. Brauser mäletab kinnitatud samme ja valitud sorti.
+5. Kaheksanda ülesande järel vali ahi. Esimene vajab 5 minutit eelsoojendust, teine vabaneb 15 minuti pärast. Koos küpsetamisega on aega 45 minutit. „Roma“ vajab 40 minutit, „Kirss“ 30 minutit. Aeg sõltub valikust, nii et SQL-i saad kirjutada rahulikult.
+6. Viimase päringu järel lõpeta tööpäev. „Alusta uuesti“ taastab algseisu. Brauser mäletab kinnitatud samme ja valitud sorti.
 
-Esimesel kuuel sammul saad andmeid lugeda. Mäng võrdleb tulemuse väärtusi ja kordusi, järjestust kontrollib ainult kuuendal sammul. Neljal viimasel sammul kontrollib mäng kõigi tabelite lõppseisu. Järgmise päringu jaoks taastab mäng kinnitatud seisu algandmetest ja retseptist. Võrdväärsed päringud sobivad, märksõnu eraldi ei hinnata.
+Iga kinnitatud ülesanne lisab lasanjele ühe kihi. Köögi inventar näitab tööjärge, koostisosi ja valitud ahju.
+
+Esimesel kuuel sammul saad andmeid lugeda. Mäng võrdleb tulemuse väärtusi ja kordusi, järjestust kontrollib ainult kuuendal sammul. Neljal viimasel sammul kontrollib mäng muudetud ridade arvu ja kõigi tabelite lõppseisu. Järgmise päringu jaoks taastab mäng kinnitatud seisu algandmetest ja retseptist. Kui tulemus sobib, käivitab mäng sama SQL-lause ka muudetud kontrollandmetel. Nii ei piisa näiteks portsjonite arvu ette kirjutamisest. Võrdväärsed päringud sobivad, märksõnu eraldi ei hinnata. Allolev tabel kirjeldab läbimängus kasutatud SQL-i.
 
 ## Kohustuslikud SQL-i võimalused
 
@@ -30,14 +33,16 @@ Esimesel kuuel sammul saad andmeid lugeda. Mäng võrdleb tulemuse väärtusi ja
 | 6 | Leia kaks suurima varuga tomatisorti | 10 ORDER BY DESC, 11 LIMIT, 12 INNER JOIN koos ON-iga, 14 SUM, 15 GROUP BY |
 | 7 | Lisa vorm valitud tomatisordiga | 16 INSERT |
 | 8 | Kustuta kasutatud partiid | 18 DELETE koos WHERE-ga |
-| 9 | Sea esimese ahju aeg ja temperatuur | 17 UPDATE koos WHERE-ga |
+| 9 | Sea valitud ahju aeg ja temperatuur | 17 UPDATE koos WHERE-ga |
 | 10 | Märgi õiged tellimused serveerituks | 17 UPDATE, 4 WHERE, 6 AND |
 
-## Läbimäng Chromiumis
+## Läbimäng brauseris
+
+Need kuus ekraanipilti pärinevad automatiseeritud läbimängust Microsoft Edge’is. Valitud on tomatisort „Kirss“ ja teine ahi.
 
 1. [Tööpäeva algus](pildid/00.png) näitab esimest tellimust ja tühja redaktorit.
 2. [Portsjonite arv](pildid/01.png) selgub kahe tellimuse liitmisel.
-3. [Tomatite võrdlus](pildid/05.png) näitab, et Kirss küpseb kümme minutit kiiremini.
-4. [Varude uuendamine](pildid/07.png) eemaldab ainult valitud sordi kaks partiid.
+3. [Tomatite võrdlus](pildid/05.png) näitab, et sort „Kirss“ küpseb kümme minutit kiiremini.
+4. [Varude uuendamine](pildid/07.png) näitab kahe kasutatud partii kustutamist ja ahjude ajavõrdlust.
 5. [Serveerimine](pildid/09.png) muudab kahe lasanjetellimuse olekut.
 6. [Tööpäeva lõpp](pildid/10.png) kinnitab, et kõik kümme sammu on tehtud.
