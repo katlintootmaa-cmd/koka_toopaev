@@ -4,7 +4,7 @@ Laud 7 ootab lasanjet. Sinu ülesanne on lugeda tellimused kokku, otsida koostis
 
 ## Käivitamine
 
-[Mängi „Koka tööpäeva“](https://katlintootmaa.com/games/lasanje/). Kohalikuks katsetamiseks käivita projekti kaustas `python3 -m http.server 8000 --bind 127.0.0.1` ja ava [kohalik mäng](http://127.0.0.1:8000/). Serveri jaoks kopeeri mängu veebifailid koos kaustaga `vendor` teele `/games/lasanje/`. Ära avalda kausta `.git`.
+[Mängi „Koka tööpäeva“](https://katlintootmaa.com/games/koka-toopaev/). Kohalikuks katsetamiseks käivita projekti kaustas `python3 -m http.server 8000 --bind 127.0.0.1` ja ava [kohalik mäng](http://127.0.0.1:8000/). Serveri jaoks kopeeri mängu veebifailid koos kaustaga `vendor` teele `/games/koka-toopaev/`. Ära avalda kausta `.git`.
 
 Mäng kasutab brauseris **SQLite 3.49.1** andmebaasi teegi sql.js 1.14.0 kaudu. Algandmed asuvad failis `kitchen.sql`. Kõik sõltuvused on kaasas.
 
