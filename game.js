@@ -112,10 +112,15 @@ function execute(sql,preview=false){
   $('next').replaceChildren()
   $('output').replaceChildren()
   feedback('Päring on pooleli…')
-  const worker=new Worker('worker.js?v=kitchen2')
-  const timer=setTimeout(()=>finish({error:'Päringu täitmine võttis üle viie sekundi.'}),5000)
+  const worker=new Worker('worker.js?v=kitchen3')
+  let timer=setTimeout(()=>finish({error:'Andmebaasi laadimine võttis liiga kaua aega. Proovi uuesti.'}),30000)
   worker.onerror=()=>finish({error:'SQLite ei käivitunud. Ava mäng veebiserveri kaudu.'})
-  worker.onmessage=e=>finish(e.data)
+  worker.onmessage=e=>{
+    if(!e.data.started)return finish(e.data)
+    clearTimeout(timer)
+    feedback('Päring töötab…')
+    timer=setTimeout(()=>finish({error:'Päringu täitmine võttis üle viie sekundi.'}),5000)
+  }
   worker.postMessage({step,sort,oven,sql,preview})
   function finish({error,ok,hint,columns,values,changes}){
     clearTimeout(timer)

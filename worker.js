@@ -65,6 +65,7 @@ function evaluate(SQL,seed,tasks,step,sql,extra=''){
 onmessage=async ({data:{sql,step,sort,oven,preview}})=>{
   try {
     const [SQL,seed]=await ready
+    postMessage({started:true})
     const tasks=recipe(sort,oven)
     const result=evaluate(SQL,seed,tasks,step,sql)
     if(result.ok && !preview){
