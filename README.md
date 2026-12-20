@@ -6,9 +6,7 @@ Oled õhtuses vahetuses restorani kokk. Vali viie kliendi seast kaks, valmista n
 
 **15 SQL-ülesannet · 3 raskusastet · 3 vihjet · 2 võimalikku lõppu**
 
-[Mängujuhend](#mängujuhend) · [SQL-i võimalused](#sql-i-võimalused) · [Ekraanipildid](#ekraanipildid) · [Andmebaas ja käivitamine](#andmebaas-ja-käivitamine)
-
-![Mängu avavaade koos roogade ja kolme raskusastmega](pildid/valik.png)
+[Mängujuhend](#mängujuhend) · [SQL-i võimalused](#sql-i-võimalused) · [Läbimäng piltidel](läbimäng/) · [Andmebaas ja käivitamine](#andmebaas-ja-käivitamine)
 
 ## Mängujuhend
 
@@ -106,22 +104,9 @@ Vali kokkuvõttes puuduv võte ja lahenda vastav ülesanne uuesti. Lisaülesanne
 
 Lisaülesannete tulemused säilivad lehe värskendamisel. Tööpäeva aeg, tulu ja tellimused jäävad samaks. Ülevaates näed lisaülesandega saavutatud eesmärkide juures märget „Lisaülesanne“.
 
-## Ekraanipildid
+## Läbimäng piltidel
 
-Pildid pärinevad kahest automatiseeritud läbimängust Microsoft Edge’is keskmisel raskusastmel.
-
-| Mänguhetk | Ekraanipilt |
-| --- | --- |
-| Enne mängu | [Raskusastme valik](pildid/valik.png) |
-| 1. ülesanne | [Esimene ülesanne ja SQL-redaktor](pildid/00.png) |
-| 3. ülesanne | [Liisi ja Rasmuse valimine](pildid/03.png) |
-| 7. ülesanne | [Salvrättide otsing nime ja varu järgi](pildid/07.png) |
-| 11. ülesanne | [Köögi inventar ja Liisi tellimuse valmistamine](pildid/11.png) |
-| 12. ülesanne | [Teenindusviiside ajakulu ja tulu võrdlus](pildid/12.png) |
-| 14. ülesanne | [Tellimuste oleku muutmine](pildid/14.png) |
-| Esimene lõpp | [Liisi ja Rasmuse õhtusöök saalis](pildid/15-saal.png) |
-| Teine lõpp | [Liisi ja Eva tellimused on täidetud, kaks SQL-i võtet on veel proovimata](pildid/lisa.png) |
-| Pärast lisaülesandeid | [Kõik 18 õpieesmärki on saavutatud](pildid/15-kaasa.png) |
+[Vaata läbimängu üheksal täisekraanipildil](läbimäng/README.md). Keskmisel raskusastmel valmivad Mari ja Eva tellimused 27 minutiga. Lõpuvaates on näha kõik 15 lahendatud ülesannet ja 18 saavutatud SQL-i õpieesmärki.
 
 ## Andmebaas ja käivitamine
 
