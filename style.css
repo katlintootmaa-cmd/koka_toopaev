@@ -118,3 +118,41 @@ h1{font-size:32px}
 #inventory summary{display:inline-block}
 #inventory summary:before{content:"＋ "}
 #inventory[open] summary:before{content:"− "}
+
+/* Shift milestones and individual order tickets */
+#phase{font-weight:700;color:var(--green)}
+#stages{display:flex;list-style:none;padding:0;margin:0 0 23px}
+#stages li{position:relative;flex:1;display:grid;justify-items:center;gap:2px;color:#58685f;font-size:14px}
+#stages li:not(:last-child)::after{content:"";position:absolute;top:19px;left:calc(50% + 24px);width:calc(100% - 48px);height:3px;background:#d9dfd6;border-radius:4px}
+#stages li.done::after{background:var(--green)}
+#stages span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid #d5ded2;background:#fff;margin-bottom:3px}
+#stages svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#stages small{color:inherit;letter-spacing:0;font:12px/1.2 sans-serif}
+#stages .done{color:var(--green)}
+#stages .done span{color:white;background:var(--green);border-color:var(--green)}
+#stages [aria-current]{color:var(--red)}
+#stages [aria-current] span{background:var(--red);color:white;border-color:var(--red);box-shadow:0 0 0 4px #f7ddcb}
+.ticket,.plates,.orderMeter{display:flex;align-items:center}
+.ticket{justify-content:space-between;gap:6px}
+.plates{width:37%;justify-content:flex-end;flex:none}
+.plates img{width:48%;max-width:84px;min-width:0;height:65px;object-fit:contain;filter:grayscale(1);opacity:.38}
+.plates img+img{margin-left:-9%}
+.plates img.cooking{filter:saturate(.6);opacity:.8}
+.plates img.cooked{filter:none;opacity:1}
+.orderMeter{margin-top:8px;gap:4px}
+.orderMeter i{height:5px}
+.orderMeter i:not(.filled,.current){background:#e2e5dd}
+@media(prefers-reduced-motion:no-preference){
+  #bar .filled:last-of-type,#stages [aria-current] span,.plates .cooked{animation:appear .32s ease-out}
+  @keyframes appear{from{transform:scale(.82);opacity:.5}}
+}
+@media(max-width:600px){
+  #stages{margin:18px 0 22px}
+  #stages li{font-size:clamp(10px,2.9vw,13px)}
+  #stages small{font-size:11px}
+  #stages span{width:33px;height:33px}
+  #stages svg{width:18px}
+  #stages li:not(:last-child)::after{top:15px;left:calc(50% + 20px);width:calc(100% - 40px)}
+  .plates img{height:47px}
+  .ticket{font-size:13px}
+}

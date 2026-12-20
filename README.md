@@ -21,6 +21,10 @@
 5. Pärast 16. sammu vali teenindusviis. Viimased neli SQL-lauset kontrollivad tarvikuid, kulutavad taldrikuid või karpe, muudavad tellimuste olekut ning eemaldavad teenindatud kliendid järjekorrast. Vajuta „Lõpeta tööpäev“.
 6. Brauser salvestab kinnitatud sammud ja valikud. „Alusta uuesti“ taastab algseisu.
 
+## Kuidas edenemist jälgida
+
+Iga kinnitatud SQL-samm lisab 5%. Viis ikooni näitavad tööjärge klientide valimisest väljastamiseni. Oranž tähistab praegust etappi, roheline linnuke lõpetatud etappi. Kummagi kliendi tellimusel on oma riba. Viis lõiku tähistavad järjekorda lisamist, töö alustamist, koostisosade võtmist, roogade valmimist ja üleandmist. Valmis roogade pildid muutuvad värviliseks.
+
 ## Kaks lõppu
 
 Köögis valmib üks portsjon korraga. Mõlemad kliendid saavad toidu samal ajal. Iga õigeks ajaks teenindatud klient jätab 3 € jootraha. Hilinemine vähendab tulu, aga mängu saab lõpuni mängida.

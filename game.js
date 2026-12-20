@@ -18,6 +18,78 @@ $('reset').onclick=()=>{
 }
 $('clear').onclick=()=>{input.value='';input.focus()}
 
+// Boundaries are counts of confirmed SQL tasks, not the current task number.
+const phases=[
+  [3,'Kliendid','M3 20v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M16 4a3 3 0 0 1 0 6 M17 13q5 1 4 7'],
+  [5,'Tellimused','M5 5h4m6 0h4v16H5V5 M9 3h6v4H9z M9 12h6m-6 4h4'],
+  [10,'Varud','M3 9h18l-2 11H5z M6 9l4-6m8 6-4-6 M9 13v3m6-3v3'],
+  [16,'Köök','M5 10h14v7q0 4-4 4H9q-4 0-4-4z M2 12h3m14 0h3 M8 7q-2-2 0-4m4 4q-2-2 0-4m4 4q-2-2 0-4'],
+  [20,'Väljastus','M2 19h20 M4 16a8 8 0 0 1 16 0z M12 8V5m-2 0h4']
+]
+function progress(){
+  const percent=step*5
+  $('score').textContent=step+' / 20 tehtud'
+  $('phase').textContent=(phases.find(([end])=>step<end)?.[1]||'Valmis!')+' · '+percent+'%'
+  const bar=$('bar')
+  bar.setAttribute('aria-valuenow',percent)
+  bar.replaceChildren()
+  for(let i=0;i<20;i++)add(bar,'i','').className=i<step?'filled':i===step?'current':''
+  const path=$('stages')
+  path.replaceChildren()
+  let start=0
+  for(const [end,label,d] of phases){
+    const item=add(path,'li','')
+    const done=step>=end
+    if(done)item.className='done'
+    else if(step>=start)item.setAttribute('aria-current','step')
+    const badge=add(item,'span','')
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('viewBox','0 0 24 24')
+    svg.setAttribute('aria-hidden','true')
+    const icon=document.createElementNS(svg.namespaceURI,'path')
+    icon.setAttribute('d',done?'M4 12l5 5L20 6':d)
+    svg.append(icon)
+    badge.append(svg)
+    add(item,'b',label)
+    add(item,'small',done?'Tehtud':step>=start?(step-start)+' / '+(end-start):'Ootel')
+    start=end
+  }
+}
+
+function ticket(card,g,i){
+  const start=10+i*3
+  const checkpoints=[4+i,start+1,start+2,start+3,19]
+  const labels=['Valitud','Järjekorras','Töös','Koostisosad võetud','Valmis',mode==='kaasa'?'Pakitud':'Serveeritud']
+  const level=checkpoints.filter(n=>step>=n).length
+  const row=add(card,'div','')
+  row.className='ticket'
+  const info=add(row,'div','')
+  add(info,'b',g.nimi+' · '+labels[level])
+  add(info,'div',g.dishes.map(d=>d.nimi).join(' + '))
+  add(info,'small','Ooteaeg '+g.ooteaeg+' min')
+  const plates=add(row,'div','')
+  plates.className='plates'
+  for(const d of g.dishes){
+    const image=document.querySelector('.courses img[data-id="'+d.id+'"]').cloneNode()
+    image.hidden=false
+    image.alt=''
+    image.className=level>=4?'cooked':level>=2?'cooking':''
+    plates.append(image)
+  }
+  const meter=add(card,'div','')
+  meter.className='orderMeter'
+  meter.setAttribute('role','progressbar')
+  meter.setAttribute('aria-label',g.nimi+' · tellimuse edenemine')
+  meter.setAttribute('aria-valuemax',checkpoints.length)
+  meter.setAttribute('aria-valuenow',level)
+  meter.setAttribute('aria-valuetext',labels[level])
+  checkpoints.forEach((n,j)=>{
+    const segment=add(meter,'i','')
+    segment.className=step>=n?'filled':step===n-1?'current':''
+    segment.title=labels[j+1]
+  })
+}
+
 function kitchen(){
   const list=$('stock')
   list.replaceChildren()
@@ -25,10 +97,7 @@ function kitchen(){
   guests.forEach((g,i)=>{
     const card=add(list,'div','')
     const start=10+i*3
-    const state=step>=19?routes[mode].status:step>=start+3?'valmis':step>start?'töös':step>=4+i?'järjekorras':'valitud'
-    add(card,'b',g.nimi+' · '+state)
-    add(card,'div',g.dishes.map(d=>d.nimi).join(' + '))
-    add(card,'small','Ooteaeg '+g.ooteaeg+' min')
+    ticket(card,g,i)
     for(const d of g.dishes){
       if(!stock.has(d.id))stock.set(d.id,{...d})
       if(step>=start+2)stock.get(d.id).varu--
@@ -70,10 +139,7 @@ function ending(){
 function render(){
   guests=ids.map(id=>catalog.find(g=>g.id===id))
   kitchen()
-  $('score').textContent=step+' / 20 tehtud'
-  $('phase').textContent=step===20?'Valmis!':step<3?'Külalised':step<10?'Ettevalmistus':step<16?'Köök':'Väljastamine'
-  $('bar').replaceChildren()
-  for(let i=0;i<20;i++)add($('bar'),'i','').className=i<step?'filled':i===step?'current':''
+  progress()
   if(step===20){
     document.querySelector('.hero p').textContent='Mõlemad tellimused on täidetud. Tööpäev on läbi!'
     return ending()
