@@ -7,7 +7,7 @@ const tables = {
   ahjud:'id kraadid minutid'
 }
 
-function recipe(sort) {
+function recipe(sort,oven=1) {
   const [name,heat,time] = sort === 1 ? ['Roma',180,40] : ['Kirss',200,30]
   return [
     ['Uuri tellimusi','Laua 7 külalised esitasid mitu tellimust. Milliseid roogi nad tellisid? Kuva ainult veerg „roog“ ja iga roa nimi vaid üks kord.',
@@ -25,9 +25,9 @@ function recipe(sort) {
     ['Lao lasanje kihiti vormi',`Lisa tabelisse „vorm“ üks rida. Lauale 7 läheb kuus portsjonit. Valisid tomatisordi „${name}“ (sort_id = ${sort}).`,
       'vorm sordid','INSERT INTO VALUES',`INSERT INTO vorm(laud,sort_id,portsjonid) VALUES(7,${sort},6)`,'Pasta, kastmed ja juust on vormis. Kanna kasutatud tomatid laost maha.'],
     ['Tühjenda kastid',`Kustuta tabelist „tomatid“ kõik sordi „${name}“ partiid (sort_id = ${sort}). Teiste sortide varud peavad alles jääma.`,
-      'tomatid sordid','DELETE FROM WHERE',`DELETE FROM tomatid WHERE sort_id=${sort}`,'Varud on korras. Vaba on esimene ahi.'],
-    ['Küpseta lasanje',`Seadista ainult esimene ahi (id = 1). Valisid tomatisordi „${name}“, seega määra temperatuuriks ${heat} °C ja küpsetusajaks ${time} minutit.`,
-      'ahjud','UPDATE SET WHERE',`UPDATE ahjud SET kraadid=${heat},minutid=${time} WHERE id=1`,'Juust on kuldpruun. Lase lasanjel veidi seista ja lõika see kuueks portsjoniks.'],
+      'tomatid sordid','DELETE FROM WHERE',`DELETE FROM tomatid WHERE sort_id=${sort}`,'Varud on korras. Vali ahi, et jõuaksid õigeks ajaks serveerida.'],
+    ['Küpseta lasanje',`Seadista ainult valitud ahi (id = ${oven}). Valisid tomatisordi „${name}“, seega määra temperatuuriks ${heat} °C ja küpsetusajaks ${time} minutit.`,
+      'ahjud','UPDATE SET WHERE',`UPDATE ahjud SET kraadid=${heat},minutid=${time} WHERE id=${oven}`,'Juust on kuldpruun. Lase lasanjel veidi seista ja lõika see kuueks portsjoniks.'],
     ['Serveeri lauale 7','Määra ainult laua 7 lasanjetellimuste olekuks „serveeritud“. Jäta magustoit ja teised lauad puutumata.',
       'tellimused','UPDATE SET WHERE AND',"UPDATE tellimused SET olek='serveeritud' WHERE laud=7 AND roog='lasanje'",'Kõik kuus portsjonit jõudsid lauda!']
   ]

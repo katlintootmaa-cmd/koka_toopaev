@@ -75,3 +75,6 @@ h1{font-size:32px}
 .actions span{font-size:12px}
 }
 @media(max-width:360px){.hero img{width:29%}h1{font-size:27px}}
+
+#next p{width:100%;font-size:14px}
+#next button:disabled{background:#eee9e1;color:#75554b;cursor:default}

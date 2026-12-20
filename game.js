@@ -6,7 +6,7 @@ const add=(parent,tag,text)=>{
   return el
 }
 const key='lasanje-v1'
-let {step,sort}=JSON.parse(localStorage.getItem(key)||'{"step":0,"sort":1}')
+let {step,sort,oven=1}=JSON.parse(localStorage.getItem(key)||'{"step":0,"sort":1}')
 let busy=false
 const input=$('sql')
 $('help').onclick=()=>document.querySelector('dialog').showModal()
@@ -32,12 +32,13 @@ function render(){
     add(card,'small','10 / 10　 ·　 TÖÖPÄEV LÕPETATUD')
     add(card,'h2','Head isu, laud 7!')
     add(card,'p',sort===1?'Kasutasid 700 g sordi „Roma“ tomateid. Küpsetasid lasanjet 180 °C juures 40 minutit.':'Kasutasid 600 g sordi „Kirss“ tomateid. Küpsetasid lasanjet 200 °C juures 30 minutit.')
+    add(card,'p','Ahi '+oven+' · Aega jäi '+(45-(sort===1?40:30)-(oven===1?5:15))+' minutit. '+(oven===2?'Säästsid eelsoojenduse.':'Kasutasid vaba ahju.'))
     const again=add(card,'button','Mängi uuesti')
     again.className='primary'
     again.onclick=$('reset').onclick
     return
   }
-  const [title,goal,related,tags]=recipe(sort)[step]
+  const [title,goal,related,tags]=recipe(sort,oven)[step]
   $('number').textContent='ÜLESANNE '+String(step+1).padStart(2,'0')+' / 10'
   $('title').textContent=title
   $('goal').textContent=goal
@@ -76,7 +77,7 @@ function execute(sql,preview=false){
   const timer=setTimeout(()=>finish({error:'Päringu täitmine võttis üle viie sekundi.'}),5000)
   worker.onerror=()=>finish({error:'SQLite ei käivitunud. Ava mäng veebiserveri kaudu.'})
   worker.onmessage=e=>finish(e.data)
-  worker.postMessage({step,sort,sql,preview})
+  worker.postMessage({step,sort,oven,sql,preview})
   function finish({error,ok,hint,columns,values,changes}){
     clearTimeout(timer)
     worker.terminate()
@@ -96,21 +97,34 @@ function execute(sql,preview=false){
     if(preview)return feedback(sql)
     if(hint)return feedback(hint,'error')
     if(!ok)return feedback(step<6?'Kontrolli veerge, ridu ja tingimusi. Proovi uuesti.':'Soovitud muudatus jäi tegemata. Taastasin eelmise seisu.','error')
-    feedback('✓ Õige! '+recipe(sort)[step][5],'success')
-    function advance(label,choice){
+    feedback('✓ Õige! '+recipe(sort,oven)[step][5],'success')
+    function advance(label,choice,selected=oven){
       const button=add($('next'),'button',label)
       button.className='primary'
       button.onclick=()=>{
         sort=choice
+        oven=selected
         step++
-        localStorage.setItem(key,JSON.stringify({step,sort}))
+        localStorage.setItem(key,JSON.stringify({step,sort,oven}))
         render()
         window.scrollTo(0,0)
       }
+      return button
     }
     if(step===5){
-      advance('Roma · 40 min',1)
-      advance('Kirss · 30 min',2)
+      advance('Roma · 40 min · ainult ahi 1',1)
+      advance('Kirss · 30 min · mõlemad ahjud',2)
+    }else if(step===7){
+      const cook=sort===1?40:30
+      add($('next'),'p','Serveerimiseni on 45 minutit. Ahi 1 vajab 5 minutit eelsoojendust. Ahi 2 vabaneb 15 minuti pärast ja säästab eelsoojenduse.')
+      for(const id of [1,2]){
+        const total=cook+(id===1?5:15)
+        const button=advance('Ahi '+id+' · '+total+' min',sort,id)
+        if(total>45){
+          button.disabled=true
+          button.textContent+=' · jääd hiljaks'
+        }
+      }
     }else advance(step===9?'Lõpeta tööpäev →':'Järgmine samm →',sort)
     $('next').scrollIntoView({block:'nearest'})
   }
