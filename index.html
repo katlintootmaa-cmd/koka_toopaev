@@ -10,7 +10,7 @@
 <section class="hero">
 <small>SQL-MÄNG　 /　 ÕHTUNE VAHETUS</small>
 <h1>Koka tööpäev</h1>
-<p>Vali viiest kliendist kaks. Valmista 15 SQL-sammuga nende road ja serveeri need saalis või paki kaasa.</p>
+<p>Sind ootab õhtune vahetus restoranis. Vali viie kliendi seast kaks, võta nende tellimused vastu ja valmista soovitud road. Lahenda 15 SQL-ülesannet ning otsusta, kas serveerida road saalis või pakkida need kaasa. Püüa teenindada mõlemat klienti õigel ajal ja teenida võimalikult palju tulu.</p>
 <div class="progress"><b id="score"></b><span id="phase"></span></div><div id="bar" role="progressbar" aria-label="Tööpäeva edenemine" aria-valuenow="0"></div>
 <div class="courses"><img data-id="1" src="salat.svg" alt="Caprese salat"><img data-id="2" src="lasanje.svg?v=shift1" alt="Lasanje"><img data-id="3" src="kreem.svg" alt="Marjakreem"></div>
 </section>
@@ -38,14 +38,14 @@
 </div>
 </main>
 <dialog id="instructions"><h2>Mängujuhend</h2>
-<p>Kirjuta igal sammul üks SQL-lause. Ülesande all olevad märksõnad aitavad sul alustada. Nupust „Tabelite skeem“ näed kõiki seoseid. Klõpsa tabeli nimel, et näha andmeid. Nool viib võõrvõtme juurest seotud tabeli veeruni. Seotud tabeli avamiseks klõpsa noolega real.</p>
+<p>Kirjuta igal sammul üks SQL-lause. Ülesande all olevad märksõnad aitavad sul alustada. Kõigi tabelite ja nende seoste vaatamiseks vajuta nuppu „Tabelite skeem“. Klõpsa tabeli nimel, et näha andmeid. Nool viib võõrvõtme juurest seotud tabeli veeruni. Seotud tabeli avamiseks klõpsa noolega real.</p>
 <p>Vali soovitus nooleklahvidega ja kinnita valik tabeldusklahviga (Tab). Kirjuta tekstiväärtused ülakomade vahele. Vajuta nuppu „Käivita päring“ või kasuta klahvikombinatsiooni Ctrl + Enter.</p>
 <p>Ühe tööpäeva jooksul saad kasutada vihjet kolmes ülesandes. Vihjes asendab iga lünk (____) üht tabeli või veeru nime. Sama vihjet võid vaadata mitu korda.</p>
 <p>„Katseta“ käivitab ühe SQL-lause viimase kinnitatud seisu koopial. Näed tulemust või veateadet. Katse ei muuda mängu ega lähe lahendusena arvesse.</p>
-<p>Kolmanda päringu järel vali kaks klienti. Iga käik võtab köögis aega. Mõlemad kliendid saavad toidu korraga. Päringute kirjutamisele kulunud aeg ei lähe arvesse.</p>
-<p>12. sammu järel vali saal (+8 min) või kaasamüük (+3 min ja 1 € karbi eest). Õigel ajal teenindatud klient jätab 3 € jootraha. Mõlemad lõpud nõuavad 15 õnnestunud SQL-lauset.</p>
+<p>Pärast kolmanda ülesande lahendamist vali kaks klienti. Köögis valmib üks portsjon korraga. Mõlemad kliendid saavad toidu korraga. Päringute kirjutamisele kulunud aeg ei lähe arvesse.</p>
+<p>Pärast 12. ülesannet vali, kuidas tellimused üle anda. Saalis serveerimiseks kulub veel 8 minutit ja kaasapakkimiseks 3 minutit. Iga karp maksab 1 €. Õigel ajal teenindatud klient jätab 3 € jootraha. Mõlemal juhul tuleb lahendada kõik 15 ülesannet.</p>
 <p>Oranž tähistab praegust etappi ja linnuke lõpetatud etappi. Tellimuse riba näitab viit sammu alates järjekorda lisamisest kuni üleandmiseni. Valmis road on värvilised.</p>
-<p>Mäng salvestab sinu edenemise selles brauseris. Kui alustad uuesti, taastab mäng kõik varud.</p>
+<p>Mäng salvestab sinu edenemise selles brauseris. Nupp „Alusta uuesti“ taastab mängu algseisu ja kõik kolm vihjet.</p>
 <form method="dialog"><button class="primary">Selge</button></form></dialog>
 <dialog id="diagram" aria-labelledby="diagramTitle">
   <form method="dialog" class="row"><h2 id="diagramTitle">Tabelite skeem</h2><button autofocus aria-label="Sulge skeem">Sulge ×</button></form>
@@ -57,5 +57,5 @@
   </div>
   <p id="joinHint" aria-live="polite">Vali noole alguses olev veerg, et näha ühendamise tingimust.</p>
 </dialog>
-<script src="recipe.js?v=hints39"></script><script src="usage.js?v=use33"></script><script src="game.js?v=hints39"></script><script src="complete.js?v=shift1"></script>
+<script src="recipe.js?v=tekst40"></script><script src="usage.js?v=use33"></script><script src="game.js?v=tekst40"></script><script src="complete.js?v=shift1"></script>
 </html>

@@ -101,7 +101,7 @@ function kitchen(){
       if(step>=11+i)stock.get(d.id).varu--
     }
   })
-  $('stockState').textContent=guests.length?guests.map(g=>g.nimi).join(' ja ')+(mode?' · '+(mode==='saal'?'saalis':'kaasa'):''):'Vali kaks klienti pärast kolmandat päringut.'
+  $('stockState').textContent=guests.length?guests.map(g=>g.nimi).join(' ja ')+(mode?' · '+(mode==='saal'?'saalis':'kaasa'):''):'Pärast kolmanda ülesande lahendamist saad valida kaks klienti.'
   $('supplies').replaceChildren()
   for(const d of stock.values()){
     const item=add($('supplies'),'div','')
@@ -126,7 +126,7 @@ function ending(){
   add(card,'small','15 / 15　 ·　 TÖÖPÄEV LÕPETATUD')
   add(card,'h2',route.end)
   add(card,'p',mode==='saal'?'Laud on kaetud ja mõlemad külalised naudivad õhtusööki.':'Mõlemad kliendid said oma road kaasa. Karbid läksid maksma '+result.cost+' €.')
-  for(const g of guests)add(card,'p',g.nimi+' · '+g.dishes.map(d=>d.nimi).join(', ')+' · '+(result.minutes<=g.ooteaeg?'õigeks ajaks':'hilinesid '+(result.minutes-g.ooteaeg)+' min'))
+  for(const g of guests)add(card,'p',g.nimi+' · '+g.dishes.map(d=>d.nimi).join(', ')+' · '+(result.minutes<=g.ooteaeg?'Tellimus valmis õigel ajal.':'Tellimus hilines '+(result.minutes-g.ooteaeg)+(result.minutes-g.ooteaeg===1?' minuti.':' minutit.')))
   add(card,'h3',result.minutes+' min · Tulu '+result.total+' €')
   add(card,'p','Müük '+result.sales+' € + jootraha '+result.tips+' € − pakendid '+result.cost+' €')
   const again=add(card,'button','Uus tööpäev')
@@ -311,7 +311,7 @@ function execute(sql,preview=false){
   worker.onmessage=e=>{
     if(!e.data.started)return finish(e.data)
     clearTimeout(timer)
-    feedback('Päring töötab…')
+    feedback('Päringu täitmine…')
     timer=setTimeout(()=>finish({error:'Päringu täitmine võttis üle viie sekundi.'}),5000)
   }
   worker.postMessage({step,guests,mode,sql,preview})
@@ -330,11 +330,11 @@ function execute(sql,preview=false){
         row.forEach(value=>add(tr,'td',value??'NULL'))
       })
       if(!values.length)add($('output'),'p','0 rida')
-    }else add($('output'),'p','SQLite’i mõjutatud ridu: '+changes)
+    }else add($('output'),'p','Mõjutatud ridade arv: '+changes)
     if(preview==='trial')return feedback('Katse õnnestus. Mänguseis ei muutunud. Lahenduse kontrollimiseks vajuta „Käivita päring“.')
     if(preview)return feedback(sql)
     if(hint)return feedback(hint,'error')
-    if(!ok)return feedback(!recipe(guests,mode)[step].write?'Kontrolli veerge, ridu ja tingimusi. Proovi uuesti.':'Soovitud muudatus jäi tegemata. Taastasin eelmise seisu.','error')
+    if(!ok)return feedback(!recipe(guests,mode)[step].write?'Kontrolli veerge, ridu ja tingimusi. Proovi uuesti.':'Soovitud muudatus jäi tegemata. Eelmine mänguseis on taastatud.','error')
     feedback('✓ Õige! '+recipe(guests,mode)[step].success,'success')
     const used=usedFeatures(sql)
     if(used.length)add($('output'),'p','Selles lahenduses: '+used.join(' · '))
@@ -377,24 +377,24 @@ function nextActions(used){
     for(const g of catalog){
       const option=add(options,'button','')
       option.setAttribute('aria-pressed','false')
-      add(option,'b',g.id+'. '+g.nimi+' · '+g.ooteaeg+' min')
+      add(option,'b',g.id+'. '+g.nimi+' · ooteaeg '+g.ooteaeg+' min')
       add(option,'span',g.dishes.map(d=>d.nimi).join(' + '))
-      add(option,'span',g.dishes.reduce((n,d)=>n+d.minutid,0)+' min tööd · '+g.dishes.reduce((n,d)=>n+d.hind,0)+' €')
+      add(option,'span','Valmistamisaeg '+g.dishes.reduce((n,d)=>n+d.minutid,0)+' min · '+g.dishes.reduce((n,d)=>n+d.hind,0)+' €')
       option.onclick=()=>{
         if(picked.has(g.id))picked.delete(g.id)
         else if(picked.size<2)picked.add(g.id)
-        else {summary.textContent='Valiku muutmiseks vabasta esmalt üks klient.';return}
+        else {summary.textContent='Valiku muutmiseks klõpsa esmalt ühe valitud kliendi nimel.';return}
         option.setAttribute('aria-pressed',String(picked.has(g.id)))
         confirm.disabled=picked.size!==2
         summary.textContent='Valitud '+picked.size+' / 2'
         if(!confirm.disabled){
           const pair=catalog.filter(x=>picked.has(x.id))
-          summary.textContent+=' · Köögis '+(bill(pair,'saal').minutes-8)+' min. Lisa saalis 8 või kaasa müües 3 minutit.'
+          summary.textContent+=' · Valmistamisaeg kokku '+(bill(pair,'saal').minutes-8)+' min. Saalis serveerimiseks kulub veel 8 minutit ja kaasapakkimiseks 3 minutit.'
         }
       }
     }
   }else if(step===11){
-    add(next,'p','Õigeks ajaks teenindatud klient jätab 3 € jootraha. Iga karp maksab 1 €. Kuidas väljastad mõlemad tellimused?')
+    add(next,'p','Õigeks ajaks teenindatud klient jätab 3 € jootraha. Iga karp maksab 1 €. Kuidas soovid tellimused üle anda?')
     for(const [id,r] of Object.entries(routes)){
       const b=bill(guests,id)
       advance(r.label+' · '+b.minutes+' min · õigel ajal '+b.onTime+'/2 · '+b.total+' €',()=>{mode=id})

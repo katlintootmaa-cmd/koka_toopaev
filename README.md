@@ -2,7 +2,7 @@
 
 [Mängi brauseris](https://katlintootmaa.com/games/koka-toopaev/)
 
-Õhtuses vahetuses jõuad teenindada kaks klienti viiest. Sinu eesmärk on valmistada nende tellitud road ja anda mõlemad tellimused üle 15 SQL-sammuga. Proovi jõuda mõlema kliendi ooteaja sisse ja teenida võimalikult palju.
+Sind ootab õhtune vahetus restoranis. Vali viie kliendi seast kaks, võta nende tellimused vastu ja valmista soovitud road. Lahenda 15 SQL-ülesannet ning otsusta, kas serveerida road saalis või pakkida need kaasa. Püüa teenindada mõlemat klienti õigel ajal ja teenida võimalikult palju tulu.
 
 | Klient | Eelroog · Caprese salat | Pearoog · lasanje | Magustoit · marjakreem | Ooteaeg |
 |---|:---:|:---:|:---:|---:|
@@ -17,9 +17,9 @@
 1. Loe ülesannet. Nupust „Tabelite skeem“ avaneb ülevaade kõigist tabelitest. Vali noole alguses olev veerg, et näha ühendamise tingimust. Tabeli nimel klõpsates näed selle sisu. Nool ühendab võõrvõtme seotud tabeli veeruga. Noolega real klõpsates näed seotud tabeli andmeid. Ka teisi tabeleid saab uurida.
 2. Kirjuta üks SQL-lause. `SE` pakub märksõna `SELECT` ja veeru järel `FR` märksõna `FROM`. Tabeli või selle aliase järel kirjuta punkt, et näha veerge. Vali nooleklahvidega ja kinnita Tabiga. Käivita päring nupust või klahvidega Ctrl + Enter.
    Nupp „Katseta“ käivitab ühe SQL-lause viimase kinnitatud seisu koopial, ka siis, kui soovid lugemisülesande ajal andmeid muuta. Näiteks saad käsuga `UPDATE kliendid SET ooteaeg = 60 WHERE id = 1 RETURNING nimi, ooteaeg` näha uut väärtust. Järgmisel katsel on algne väärtus tagasi. Katset ei hinnata lahendusena.
-3. Vaata tulemust või SQLite’i veateadet. Katsetamine ei kuluta mänguaega. Õige tulemuse järel kinnita samm. Kolmanda päringu järel vali kaks eri klienti. Valiku muutmiseks klõpsa valitud nimel uuesti.
+3. Vaata tulemust või SQLite’i veateadet. Katsetamine ei kuluta mänguaega. Õige tulemuse järel kinnita samm. Pärast kolmanda ülesande lahendamist vali kaks klienti. Valiku muutmiseks klõpsa valitud nimel uuesti.
 4. Lisa kliendid järjekorda, kontrolli tarvikuid ning arvuta esimese tellimuse valmistamisaeg. Valmista kummagi kliendi road eraldi. Iga portsjon vähendab vastava roa varu ühe võrra. Köögi inventar näitab koostisosi ja allesjäänud varusid.
-5. Pärast 12. sammu vali teenindusviis. Viimased kolm SQL-lauset kulutavad taldrikuid või karpe, muudavad tellimuste olekut ning eemaldavad teenindatud kliendid järjekorrast. Vajuta „Lõpeta tööpäev“.
+5. Pärast 12. sammu vali teenindusviis. Viimases kolmes ülesandes vähenda taldrikute või karpide varu, muuda valitud klientide tellimuste olekut ning eemalda teenindatud kliendid järjekorrast. Vajuta „Lõpeta tööpäev“.
 6. Brauser salvestab kinnitatud sammud ja valikud. „Alusta uuesti“ taastab algseisu.
 
 ## Vihjed
@@ -39,7 +39,7 @@ Köögis valmib üks portsjon korraga. Mõlemad kliendid saavad toidu samal ajal
 | Õhtusöök saalis | 8 min | 0 € | serveeritud |
 | Kaks tellimust kaasa | 3 min | 1 € portsjoni kohta | pakitud |
 
-Liisi ja Rasmuse nelja portsjoni valmistamiseks kulub 22 minutit. Saalis kulub kokku 30 minutit ja tulu on 30 €. Kaasamüügil jõuad 25 minutiga mõlema kliendi ooteaja sisse. Koos jootraha ja karbikuluga teenid 32 €. Liisi ja Eva puhul jõuad mõlemal viisil õigeks ajaks ning saalis jääb karpide raha alles.
+Liisi ja Rasmuse nelja portsjoni valmistamiseks kulub 22 minutit. Saalis kulub kokku 30 minutit ja tulu on 30 €. Kaasa pakkides saad mõlemad tellimused õigel ajal üle anda, sest kokku kulub 25 minutit. Koos jootraha ja karbikuluga teenid 32 €. Liisi ja Eva puhul jõuad mõlemal viisil õigeks ajaks ning saalis jääb karpide raha alles.
 
 ## Kohustuslikud SQL-i võimalused
 
@@ -55,8 +55,8 @@ Numbrid viitavad ülesande 18 kohustuslikule punktile. Tabel kirjeldab üht läb
 | 4–5 | Klientide lisamine järjekorda | 16 INSERT |
 | 6 | Valitud klientide erinevad road | 3 DISTINCT, 4 WHERE, 8 IN |
 | 7 | Salvrättide otsing | 9 LIKE koos märgiga %, 5 >=, 6 AND |
-| 8 | Taldrikute või karpide varu | 7 OR |
-| 9 | Tellitud roogade nimed | 12 INNER JOIN koos ON-iga |
+| 8 | Taldrikute ja karpide varu | 7 OR |
+| 9 | Kõigi klientide tellitud roogade nimed | 12 INNER JOIN koos ON-iga |
 | 10 | Esimese kliendi roogade valmistamisaeg | 14 SUM, 8 IN |
 | 11–12 | Kummagi kliendi roogade valmistamine | 17 UPDATE, 4 WHERE, 8 IN |
 | 13–14 | Tarvikute kasutamine ja tellimuste üleandmine | 17 UPDATE, 5 = |
