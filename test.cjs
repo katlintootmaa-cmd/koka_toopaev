@@ -1,0 +1,64 @@
+// Run with node test.cjs. Uses the same local SQLite build as the browser.
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const vm=require('node:vm')
+const initSqlJs=require('./vendor/sql-wasm.js')
+const read=file=>fs.readFileSync(file,'utf8')
+const seed=read('kitchen.sql')
+const engine=initSqlJs()
+const context=vm.createContext({
+  initSqlJs:()=>engine,
+  fetch:async()=>({text:()=>seed}),
+  importScripts:()=>{}
+})
+vm.runInContext(read('recipe.js')+'\n'+read('worker.js'),context)
+
+async function test(){
+  const SQL=await engine
+  const customers=context.catalog(SQL,seed)
+  assert.equal(customers.length,5)
+  assert.equal(new Set(customers.map(g=>g.dishes.map(d=>d.id).join())).size,5)
+  let games=0,steps=0,withoutMain=false
+  for(const a of customers)for(const b of customers){
+    if(a.id>=b.id)continue
+    for(const mode of ['saal','kaasa']){
+      const guests=[a,b]
+      const tasks=context.recipe(guests,mode)
+      const dishes=guests.flatMap(g=>g.dishes)
+      if(!dishes.some(d=>d.liik==='pearoog'))withoutMain=true
+      assert.equal(tasks.length,20)
+      const db=new SQL.Database()
+      db.run(seed)
+      for(const [i,t] of tasks.entries()){
+        const run=(sql,extra)=>context.evaluate(SQL,seed,tasks,i,sql,extra)
+        assert(run(t.sql).ok,t.title)
+        assert(run(t.sql,t.check).ok,t.title)
+        if(i===0)assert(run('SELECT nimi,ooteaeg,id FROM kliendid ORDER BY id DESC').ok)
+        if(i===1)assert(!run('SELECT 4,3 UNION ALL SELECT 1,2',t.check).ok)
+        if(i===5)assert(!run('SELECT DISTINCT roog_id FROM tellimused',t.check).ok)
+        if(i===9)assert(!run('SELECT '+dishes.reduce((n,d)=>n+d.minutid,0),t.check).ok)
+        if(i===10)assert(!run("UPDATE tellimused SET olek='töös'").ok)
+        if(i===19)assert(!run('DELETE FROM jarjekord',t.check).ok)
+        if(t.write)db.run(t.sql)
+        steps++
+      }
+      const scalar=q=>db.exec(q)[0].values[0][0]
+      const status=mode==='saal'?'serveeritud':'pakitud'
+      assert.equal(scalar('SELECT COUNT(*) FROM jarjekord'),0)
+      assert.equal(scalar("SELECT COUNT(*) FROM tellimused WHERE olek='"+status+"'"),dishes.length)
+      assert.equal(scalar('SELECT COUNT(*) FROM tellimused WHERE klient_id NOT IN ('+a.id+','+b.id+") AND olek<>'ootel'"),0)
+      assert.equal(scalar('SELECT SUM(varu) FROM road'),8-dishes.length)
+      assert.equal(scalar('SELECT MIN(varu) FROM road')>=0,true)
+      assert.equal(scalar('SELECT varu FROM tarvikud WHERE id='+(mode==='saal'?1:2)),6-dishes.length)
+      const bill=context.bill(guests,mode)
+      assert.equal(bill.sales,dishes.reduce((n,d)=>n+d.hind,0))
+      assert.equal(bill.cost,mode==='kaasa'?dishes.length:0)
+      db.close()
+      games++
+    }
+  }
+  assert(withoutMain)
+  assert.equal(games,20)
+  console.log(games+' läbimängu, '+steps+' sammu, kõik kontrollid läbitud.')
+}
+test().catch(error=>{console.error(error);process.exitCode=1})

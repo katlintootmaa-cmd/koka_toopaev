@@ -45,12 +45,13 @@ function recipe(guests=[],mode='saal'){
   const other=[1,2,3,4,5].find(id=>!guests.some(g=>g.id===id))
   const extraQueue='INSERT INTO jarjekord VALUES('+other+')'
   const extraDish="INSERT INTO road VALUES(4,'lisand','Leib',2,1,'rukkijahu',3); INSERT INTO tellimused(klient_id,roog_id) VALUES("+guests[0].id+",4)"
+  const otherDish="; INSERT INTO road VALUES(5,'jook','Mahl',3,1,'õun',4); INSERT INTO tellimused(klient_id,roog_id) VALUES("+other+",5)"
   for(const g of guests){
     task('Võta tellimus vastu · '+g.nimi,'Lisa tabelisse jarjekord ainult üks klient. '+g.nimi+' tunnus on '+g.id+'.','jarjekord kliendid','INSERT INTO VALUES',
       'INSERT INTO jarjekord(klient_id) VALUES ('+g.id+')',g.nimi+' on nüüd köögi järjekorras.',extraQueue)
   }
   task('Koosta töönimekiri','Kuva klientide '+ids+' tellitud roogade erinevad roog_id väärtused. Iga tunnus peab esinema ühe korra.','tellimused','DISTINCT WHERE IN',
-    'SELECT DISTINCT roog_id FROM tellimused WHERE klient_id IN ('+ids+')','Nüüd tead, milliseid roogi valmistada.',extraDish)
+    'SELECT DISTINCT roog_id FROM tellimused WHERE klient_id IN ('+ids+')','Nüüd tead, milliseid roogi valmistada.',extraDish+otherDish)
   task('Arvuta müügitulu','Ühenda tellimused ja road. Kuva ühel real portsjonite arv ning hindade summa klientidele '+ids+'. Arvesta ainult tellimusi olekuga „ootel“.','tellimused road','COUNT SUM INNER JOIN WHERE IN AND',
     "SELECT COUNT(*),SUM(r.hind) FROM tellimused t INNER JOIN road r ON t.roog_id=r.id WHERE t.klient_id IN ("+ids+") AND t.olek='ootel'",
     'Iga portsjon vajab oma taldrikut või karpi.',extraDish+"; UPDATE tellimused SET olek='valmis' WHERE klient_id="+guests[1].id)
