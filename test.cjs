@@ -20,17 +20,19 @@ async function test(){
   assert.equal(new Set(customers.map(g=>g.dishes.map(d=>d.id).join())).size,5)
   const tasks=context.recipe(customers.slice(0,2),'saal')
   for(const [i,sql] of [
-    [0,'SELECT ooteaeg AS aeg,nimi,id FROM kliendid ORDER BY nimi'],
-    [1,'SELECT klient_id,COUNT(roog_id) AS n FROM tellimused GROUP BY klient_id ORDER BY n DESC,1 LIMIT 2'],
+    [0,'SELECT nimi AS klient,id FROM kliendid ORDER BY nimi'],
+    [1,'SELECT ooteaeg,nimi FROM kliendid ORDER BY ooteaeg ASC LIMIT 2'],
+    [2,'SELECT klient_id,COUNT(roog_id) AS n FROM tellimused GROUP BY klient_id'],
+    [8,'SELECT r.nimi,t.klient_id FROM road r JOIN tellimused t ON r.id=t.roog_id'],
     [5,'SELECT roog_id FROM tellimused WHERE klient_id=1 OR klient_id=2 GROUP BY roog_id'],
-    [11,'UPDATE road SET varu=CASE WHEN id IN (1,3) THEN varu-1 ELSE varu END'],
-    [19,'DELETE FROM jarjekord WHERE klient_id=1 OR klient_id=2 RETURNING klient_id']
+    [10,'UPDATE road SET varu=CASE WHEN id IN (1,3) THEN varu-1 ELSE varu END'],
+    [14,'DELETE FROM jarjekord WHERE klient_id=1 OR klient_id=2 RETURNING klient_id']
   ]){
     for(const extra of ['',tasks[i].check])assert(context.evaluate(SQL,seed,tasks,i,sql,extra).ok,sql)
   }
-  assert(!context.evaluate(SQL,seed,tasks,11,'UPDATE road SET varu=varu-1').ok)
-  assert(!context.evaluate(SQL,seed,tasks,0,'SELECT * FROM kliendid UNION ALL SELECT * FROM kliendid').ok)
-  assert(!context.evaluate(SQL,seed,tasks,1,'SELECT 1,2 UNION ALL SELECT 4,3').ok)
+  assert(!context.evaluate(SQL,seed,tasks,10,'UPDATE road SET varu=varu-1').ok)
+  assert(!context.evaluate(SQL,seed,tasks,0,'SELECT id,nimi FROM kliendid UNION ALL SELECT id,nimi FROM kliendid').ok)
+  assert(!context.evaluate(SQL,seed,tasks,1,'SELECT nimi,ooteaeg FROM kliendid ORDER BY ooteaeg DESC LIMIT 2').ok)
   const experiment=sql=>context.evaluate(SQL,seed,tasks,0,sql,'',true)
   const trial=experiment("UPDATE kliendid SET nimi='Proov' WHERE id=1 RETURNING nimi")
   assert.equal(trial.values[0][0],'Proov')
@@ -72,19 +74,19 @@ async function test(){
       const tasks=context.recipe(guests,mode)
       const dishes=guests.flatMap(g=>g.dishes)
       if(!dishes.some(d=>d.liik==='pearoog'))withoutMain=true
-      assert.equal(tasks.length,20)
+      assert.equal(tasks.length,15)
       const db=new SQL.Database()
       db.run(seed)
       for(const [i,t] of tasks.entries()){
         const run=(sql,extra)=>context.evaluate(SQL,seed,tasks,i,sql,extra)
         assert(run(t.sql).ok,t.title)
         assert(run(t.sql,t.check).ok,t.title)
-        if(i===0)assert(run('SELECT nimi,ooteaeg,id FROM kliendid ORDER BY id DESC').ok)
-        if(i===1)assert(!run('SELECT 4,3 UNION ALL SELECT 1,2',t.check).ok)
+        if(i===0)assert(run('SELECT nimi,id FROM kliendid ORDER BY id DESC').ok)
+        if(i===1)assert(!run('SELECT nimi,ooteaeg FROM kliendid WHERE id IN (1,5) ORDER BY ooteaeg',t.check).ok)
         if(i===5)assert(!run('SELECT DISTINCT roog_id FROM tellimused',t.check).ok)
-        if(i===9)assert(!run('SELECT '+dishes.reduce((n,d)=>n+d.minutid,0),t.check).ok)
+        if(i===9)assert(!run('SELECT '+a.dishes.reduce((n,d)=>n+d.minutid,0),t.check).ok)
         if(i===10)assert(!run("UPDATE tellimused SET olek='töös'").ok)
-        if(i===19)assert(!run('DELETE FROM jarjekord',t.check).ok)
+        if(i===14)assert(!run('DELETE FROM jarjekord',t.check).ok)
         if(t.write)db.run(t.sql)
         steps++
       }
@@ -106,6 +108,7 @@ async function test(){
   assert(winners.has(-1)&&winners.has(1))
   assert(withoutMain)
   assert.equal(games,20)
+  assert.equal(steps,300)
   console.log(games+' läbimängu, '+steps+' sammu, kõik kontrollid läbitud.')
 }
 test().catch(error=>{console.error(error);process.exitCode=1})

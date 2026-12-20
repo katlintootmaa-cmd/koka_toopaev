@@ -5,7 +5,7 @@ const add=(parent,tag,text)=>{
   parent.append(el)
   return el
 }
-const key='koka-toopaev-20-v1'
+const key='koka-toopaev-15-v1'
 let {step=0,ids=[],mode,historySQL=[]}=JSON.parse(localStorage.getItem(key)||'{}')
 let catalog=[], guests=[], busy=false
 const input=$('sql')
@@ -23,17 +23,17 @@ const phases=[
   [3,'Kliendid','M3 20v-2a6 6 0 0 1 12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M16 4a3 3 0 0 1 0 6 M17 13q5 1 4 7'],
   [5,'Tellimused','M5 5h4m6 0h4v16H5V5 M9 3h6v4H9z M9 12h6m-6 4h4'],
   [10,'Varud','M3 9h18l-2 11H5z M6 9l4-6m8 6-4-6 M9 13v3m6-3v3'],
-  [16,'Köök','M5 10h14v7q0 4-4 4H9q-4 0-4-4z M2 12h3m14 0h3 M8 7q-2-2 0-4m4 4q-2-2 0-4m4 4q-2-2 0-4'],
-  [20,'Väljastus','M2 19h20 M4 16a8 8 0 0 1 16 0z M12 8V5m-2 0h4']
+  [12,'Köök','M5 10h14v7q0 4-4 4H9q-4 0-4-4z M2 12h3m14 0h3 M8 7q-2-2 0-4m4 4q-2-2 0-4m4 4q-2-2 0-4'],
+  [15,'Väljastus','M2 19h20 M4 16a8 8 0 0 1 16 0z M12 8V5m-2 0h4']
 ]
 function progress(){
-  const percent=step*5
-  $('score').textContent=step+' / 20 tehtud'
+  const percent=Math.round(step*100/15)
+  $('score').textContent=step+' / 15 tehtud'
   $('phase').textContent=(phases.find(([end])=>step<end)?.[1]||'Valmis!')+' · '+percent+'%'
   const bar=$('bar')
   bar.setAttribute('aria-valuenow',percent)
   bar.replaceChildren()
-  for(let i=0;i<20;i++)add(bar,'i','').className=i<step?'filled':i===step?'current':''
+  for(let i=0;i<15;i++)add(bar,'i','').className=i<step?'filled':i===step?'current':''
   const path=$('stages')
   path.replaceChildren()
   let start=0
@@ -57,9 +57,8 @@ function progress(){
 }
 
 function ticket(card,g,i){
-  const start=10+i*3
-  const checkpoints=[4+i,start+1,start+2,start+3,19]
-  const labels=['Valitud','Järjekorras','Töös','Koostisosad võetud','Valmis',mode==='kaasa'?'Pakitud':'Serveeritud']
+  const checkpoints=[4+i,6,10,11+i,14]
+  const labels=['Valitud','Järjekorras','Nimekirjas','Töös','Valmis',mode==='kaasa'?'Pakitud':'Serveeritud']
   const level=checkpoints.filter(n=>step>=n).length
   const row=add(card,'div','')
   row.className='ticket'
@@ -96,11 +95,10 @@ function kitchen(){
   const stock=new Map()
   guests.forEach((g,i)=>{
     const card=add(list,'div','')
-    const start=10+i*3
     ticket(card,g,i)
     for(const d of g.dishes){
       if(!stock.has(d.id))stock.set(d.id,{...d})
-      if(step>=start+2)stock.get(d.id).varu--
+      if(step>=11+i)stock.get(d.id).varu--
     }
   })
   $('stockState').textContent=guests.length?guests.map(g=>g.nimi).join(' ja ')+(mode?' · '+(mode==='saal'?'saalis':'kaasa'):''):'Vali kaks klienti pärast kolmandat päringut.'
@@ -111,11 +109,11 @@ function kitchen(){
     add(item,'div',d.koostis)
   }
   $('inventory').hidden=!guests.length
-  if(step>=18)add($('supplies'),'div','Tarvik „'+routes[mode].item+'“ · alles '+(6-guests.flatMap(g=>g.dishes).length))
+  if(step>=13)add($('supplies'),'div','Tarvik „'+routes[mode].item+'“ · alles '+(6-guests.flatMap(g=>g.dishes).length))
   for(const img of document.querySelectorAll('.courses img')){
     const id=Number(img.dataset.id)
     img.hidden=!!guests.length&&!stock.has(id)
-    img.classList.toggle('ready',guests.some((g,i)=>step>=13+i*3&&g.dishes.some(d=>d.id===id)))
+    img.classList.toggle('ready',guests.some((g,i)=>step>=11+i&&g.dishes.some(d=>d.id===id)))
   }
 }
 
@@ -125,7 +123,7 @@ function ending(){
   grid.replaceChildren()
   const card=add(grid,'article','')
   card.className='ending '+mode
-  add(card,'small','20 / 20　 ·　 TÖÖPÄEV LÕPETATUD')
+  add(card,'small','15 / 15　 ·　 TÖÖPÄEV LÕPETATUD')
   add(card,'h2',route.end)
   add(card,'p',mode==='saal'?'Laud on kaetud ja mõlemad külalised naudivad õhtusööki.':'Mõlemad kliendid said oma road kaasa. Karbid läksid maksma '+result.cost+' €.')
   for(const g of guests)add(card,'p',g.nimi+' · '+g.dishes.map(d=>d.nimi).join(', ')+' · '+(result.minutes<=g.ooteaeg?'õigeks ajaks':'hilinesid '+(result.minutes-g.ooteaeg)+' min'))
@@ -248,12 +246,12 @@ function render(){
   kitchen()
   progress()
   showUsage(historySQL,step,step===phases.at(-1)[0])
-  if(step===20){
+  if(step===15){
     document.querySelector('.hero p').textContent='Mõlemad tellimused on täidetud. Tööpäev on läbi!'
     return ending()
   }
   const {title,goal,related,tags}=recipe(guests,mode)[step]
-  $('number').textContent='ÜLESANNE '+String(step+1).padStart(2,'0')+' / 20'
+  $('number').textContent='ÜLESANNE '+String(step+1).padStart(2,'0')+' / 15'
   $('title').textContent=title
   $('goal').textContent=goal
   $('tags').replaceChildren()
@@ -365,13 +363,13 @@ function nextActions(used){
         }
       }
     }
-  }else if(step===15){
+  }else if(step===11){
     add(next,'p','Õigeks ajaks teenindatud klient jätab 3 € jootraha. Iga karp maksab 1 €. Kuidas väljastad mõlemad tellimused?')
     for(const [id,r] of Object.entries(routes)){
       const b=bill(guests,id)
       advance(r.label+' · '+b.minutes+' min · õigel ajal '+b.onTime+'/2 · '+b.total+' €',()=>{mode=id})
     }
-  }else advance(step===19?'Lõpeta tööpäev →':'Järgmine samm →')
+  }else advance(step===14?'Lõpeta tööpäev →':'Järgmine samm →')
 }
 
 function loadMenu(){
