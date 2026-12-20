@@ -23,7 +23,7 @@ h1{font-size:clamp(38px,5vw,62px);letter-spacing:-2px;line-height:1.14;margin:4p
 i{background:#e5cfa5;height:8px;flex:1;border-radius:5px}
 .filled{background:var(--green)}
 .current{background:#e05b35}
-.grid{display:grid;grid-template-columns: .85fr 1.35fr;gap:22px;align-items:start;margin-bottom:50px}
+.grid{display:grid;grid-template-columns: .85fr 1.35fr;gap:22px;align-items:start;margin-bottom:16px}
 .grid>*,article{min-width:0}
 h2{font-size:32px;line-height:1.15;margin:10px 0 14px;letter-spacing:-.7px}
 h3{font-size:17px}
@@ -174,7 +174,7 @@ h1{font-size:32px}
 #try{border:1px solid #b5c8bf;color:var(--green);padding:11px 16px;margin-left:auto}
 @media(max-width:540px){.actions span{display:none}.actions{gap:6px}#try,#run{padding:10px;font-size:13px}}
 
-#usage{margin:0 0 16px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:white}
+#usage{margin:0 0 50px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:white}
 #usage summary{padding:10px 0;color:var(--green)}
 #usageScore{margin-left:8px;padding:3px 9px;border-radius:12px;background:#ffedc9}
 #usageNote,#usageList span{font-size:13px;color:#51645c}

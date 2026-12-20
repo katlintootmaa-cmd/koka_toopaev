@@ -47,7 +47,7 @@ Liisi ja Rasmuse nelja portsjoni valmistamiseks kulub 22 minutit. Saalis kulub k
 
 ## Kohustuslikud SQL-i võimalused
 
-Ava „SQL-i võimalused“, et näha oma kinnitatud lahendustes kasutatud võtteid ja sammude numbreid. Ülevaade avaneb lõpus automaatselt. Loendur ei mõjuta lahenduse õigsust. Näiteks kui kasutad korduste eemaldamiseks ainult `GROUP BY`, jääb `DISTINCT` proovimata. Nupp „Katseta“ ja tabelite eelvaated loendurit ei muuda. Brauseris salvestatakse võtete nimed, päringute teksti ei salvestata.
+Ava lehe lõpus „SQL-i võimalused“, et näha oma kinnitatud lahendustes kasutatud võtteid ja sammude numbreid. Tööpäeva lõpus avaneb ülevaade automaatselt kokkuvõtte all. Loendur ei mõjuta lahenduse õigsust. Näiteks kui kasutad korduste eemaldamiseks ainult `GROUP BY`, jääb `DISTINCT` proovimata. Nupp „Katseta“ ja tabelite eelvaated loendurit ei muuda. Brauseris salvestatakse võtete nimed, päringute teksti ei salvestata.
 
 Numbrid viitavad ülesande 18 kohustuslikule punktile. Tabel kirjeldab üht läbimängu. Mäng aktsepteerib ka samaväärseid lahendusi.
 

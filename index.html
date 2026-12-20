@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koka tööpäev · SQL-mäng</title>
-<link rel="stylesheet" href="style.css?v=levels41">
+<link rel="stylesheet" href="style.css?v=usage42">
 <header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 2-16 9 9 0 0 1 16 0 8 8 0 0 1 2 16v10H8zM8 26h20M14 22l-1-6m9 6 1-6"/></svg>Koka tööpäev</strong>
 <button id="help">?　Mängujuhend</button><button id="reset">↺　Alusta uuesti</button></nav></header>
 <main>
@@ -16,7 +16,6 @@
 </section>
 <ol id="stages" aria-label="Tööpäeva etapid"></ol>
 <section class="pantry"><b>Tellimused</b><span id="stockState"></span><div id="stock"></div><details id="inventory" hidden><summary>Köögi inventar ja koostisosad</summary><div id="supplies"></div></details></section>
-<details id="usage"><summary>SQL-i võimalused <span id="usageScore" aria-live="polite"></span></summary><p id="usageNote"></p><ul id="usageList"></ul></details>
 <div class="grid">
 <article>
 <fieldset id="difficulty">
@@ -45,6 +44,7 @@
 <article id="results" aria-live="polite"><h3>Päringu tulemus</h3><p id="feedback"></p><div id="output"></div><div id="next"></div></article>
 </section>
 </div>
+<details id="usage"><summary>SQL-i võimalused <span id="usageScore" aria-live="polite"></span></summary><p id="usageNote"></p><ul id="usageList"></ul></details>
 </main>
 <dialog id="instructions"><h2>Mängujuhend</h2>
 <p>Vali ülesande kohal raskusaste. Kergel tasemel saad sammhaaval juhised ja SQL-i märksõnad. Keskmisel tasemel näed vajalikke andmeid ja oodatud tulemust. Raskel tasemel otsustad ise, milliseid veerge ja SQL-i võtteid kasutada. Taset saad muuta ka ülesande lahendamise ajal. Sinu päring ja senised tulemused jäävad alles.</p>
