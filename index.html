@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koka tööpäev · SQL-mäng</title>
-<link rel="stylesheet" href="style.css?v=progress29">
+<link rel="stylesheet" href="style.css?v=try31">
 <header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 2-16 9 9 0 0 1 16 0 8 8 0 0 1 2 16v10H8zM8 26h20M14 22l-1-6m9 6 1-6"/></svg>Koka tööpäev</strong>
 <button id="help">?　Mängujuhend</button><button id="reset">↺　Alusta uuesti</button></nav></header>
 <main>
@@ -28,7 +28,7 @@
 <div class="row"><h3>SQL-redaktor</h3><button id="clear">Tühjenda</button></div>
 <div class="code"><textarea id="sql" aria-label="SQL-päring" spellcheck="false" autocapitalize="off" placeholder="Kirjuta siia oma SQL-päring…"></textarea>
 <div id="menu" hidden></div></div>
-<div class="row actions"><span>Ctrl + Enter</span><button class="primary" id="run">▶　Käivita päring</button></div>
+<div class="row actions"><span>Ctrl + Enter</span><button id="try" title="Käivita eraldi koopial ilma lahendust hindamata">Katseta</button><button class="primary" id="run">▶　Käivita päring</button></div>
 </article>
 <article id="results" aria-live="polite"><h3>Päringu tulemus</h3><p id="feedback"></p><div id="output"></div><div id="next"></div></article>
 </section>
@@ -37,10 +37,11 @@
 <dialog><h2>Mängujuhend</h2>
 <p>Kirjuta igal sammul üks SQL-lause. Ülesande all olevad märksõnad aitavad sul alustada. Klõpsa tabeli nimel, et näha andmeid.</p>
 <p>Vali soovitus nooleklahvidega ja kinnita valik tabeldusklahviga (Tab). Kirjuta tekstiväärtused ülakomade vahele. Vajuta nuppu „Käivita päring“ või kasuta klahvikombinatsiooni Ctrl + Enter.</p>
+<p>„Katseta“ käivitab ühe SQL-lause viimase kinnitatud seisu koopial. Näed tulemust või veateadet. Katse ei muuda mängu ega lähe lahendusena arvesse.</p>
 <p>Kolmanda päringu järel vali kaks klienti. Iga käik võtab köögis aega. Mõlemad kliendid saavad toidu korraga. Päringute kirjutamisele kulunud aeg ei lähe arvesse.</p>
 <p>16. sammu järel vali saal (+8 min) või kaasamüük (+3 min ja 1 € karbi eest). Õigel ajal teenindatud klient jätab 3 € jootraha. Mõlemad lõpud nõuavad 20 õnnestunud SQL-lauset.</p>
 <p>Oranž tähistab praegust etappi ja linnuke lõpetatud etappi. Tellimuse riba näitab viit sammu alates järjekorda lisamisest kuni üleandmiseni. Valmis road on värvilised.</p>
 <p>Mäng salvestab sinu edenemise selles brauseris. Kui alustad uuesti, taastab mäng kõik varud.</p>
 <form method="dialog"><button class="primary">Selge</button></form></dialog>
-<script src="recipe.js?v=shift1"></script><script src="game.js?v=check30"></script><script src="complete.js?v=shift1"></script>
+<script src="recipe.js?v=shift1"></script><script src="game.js?v=try31"></script><script src="complete.js?v=shift1"></script>
 </html>

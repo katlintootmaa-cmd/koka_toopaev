@@ -30,37 +30,44 @@ function catalog(SQL,seed){
   db.close()
   return guests
 }
-function evaluate(SQL,seed,tasks,step,sql,extra=''){
-    const db=new SQL.Database()
+function executeOne(db,sql){
+  let result
+  for(const stmt of db.iterateStatements(sql)){
+    if(result)throw Error('Käivita korraga üks SQL-lause.')
+    const columns=stmt.getColumnNames(),values=[]
+    while(stmt.step()){
+      if(values.length>=500)throw Error('Tulemuses on üle 500 rea. Piira ridade arvu klausliga LIMIT.')
+      values.push(stmt.get())
+    }
+    result={columns,values}
+  }
+  if(!result)throw Error('Kirjuta SQL-lause.')
+  return {...result,changes:db.getRowsModified()}
+}
+
+function evaluate(SQL,seed,tasks,step,sql,extra='',preview=false){
+  const db=new SQL.Database()
+  let trial
+  try{
     db.run(seed)
     for(const t of tasks.slice(0,step))if(t.write)db.run(t.sql)
     if(extra)db.run(extra)
-    const goal=tasks[step].sql
-    const before=db.export()
-    const trial=new SQL.Database(before)
+    trial=new SQL.Database(db.export())
     trial.run('PRAGMA foreign_keys=ON')
-    const expected=db.exec(goal)[0]
-    const changed=tasks[step].write
-    const target=changed && snapshot(db)
-    if(!changed) trial.run('PRAGMA query_only=ON')
-    let result, count=0
-    for(const stmt of trial.iterateStatements(sql)){
-      if(++count>1) throw Error('Käivita korraga üks SQL-lause.')
-      const columns=stmt.getColumnNames(), values=[]
-      while(stmt.step()){
-        if(values.length>=500) throw Error('Tulemuses on üle 500 rea. Piira ridade arvu klausliga LIMIT.')
-        values.push(stmt.get())
-      }
-      result={columns,values}
-    }
-    if(!result) throw Error('Kirjuta SQL-lause.')
-    const changes=trial.getRowsModified()
+    // Table previews and experiments run once, without an answer key.
+    if(preview)return executeOne(trial,sql)
+    const task=tasks[step]
+    if(!task.write)trial.run('PRAGMA query_only=ON')
+    const result=executeOne(trial,sql)
+    const expected=db.exec(task.sql)[0]
     // SQLite counts matched rows even when CASE leaves their values unchanged.
-    const ok=changed ? snapshot(trial)===target
-                     : matches(result.values,expected.values,tasks[step].ordered)
-    trial.close()
+    result.ok=task.write ? snapshot(trial)===snapshot(db)
+                         : matches(result.values,expected.values,task.ordered)
+    return result
+  }finally{
+    trial?.close()
     db.close()
-    return {ok,...result,changes}
+  }
 }
 onmessage=async ({data:{sql,step,guests,mode,preview,init}})=>{
   try {
@@ -68,7 +75,7 @@ onmessage=async ({data:{sql,step,guests,mode,preview,init}})=>{
     if(init)return postMessage({catalog:catalog(SQL,seed)})
     postMessage({started:true})
     const tasks=recipe(guests,mode)
-    const result=evaluate(SQL,seed,tasks,step,sql)
+    const result=evaluate(SQL,seed,tasks,step,sql,'',preview)
     if(result.ok && !preview){
       try { result.ok=evaluate(SQL,seed,tasks,step,sql,tasks[step].check).ok }
       catch { result.ok=false }

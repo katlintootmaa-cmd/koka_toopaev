@@ -31,6 +31,16 @@ async function test(){
   assert(!context.evaluate(SQL,seed,tasks,11,'UPDATE road SET varu=varu-1').ok)
   assert(!context.evaluate(SQL,seed,tasks,0,'SELECT * FROM kliendid UNION ALL SELECT * FROM kliendid').ok)
   assert(!context.evaluate(SQL,seed,tasks,1,'SELECT 1,2 UNION ALL SELECT 4,3').ok)
+  const experiment=sql=>context.evaluate(SQL,seed,tasks,0,sql,'',true)
+  const trial=experiment("UPDATE kliendid SET nimi='Proov' WHERE id=1 RETURNING nimi")
+  assert.equal(trial.values[0][0],'Proov')
+  assert.equal(trial.ok,undefined)
+  assert.equal(experiment('SELECT nimi FROM kliendid WHERE id=1').values[0][0],'Liis')
+  assert.equal(experiment('DELETE FROM tellimused').changes,10)
+  assert.equal(experiment('SELECT COUNT(*) FROM tellimused').values[0][0],10)
+  assert.throws(()=>experiment('SELECT vale FROM kliendid'),/no such column/)
+  assert.throws(()=>experiment('SELECT 1; SELECT 2'),/üks SQL-lause/)
+  assert.equal(context.evaluate(SQL,seed,tasks,5,'SELECT COUNT(*) FROM jarjekord','',true).values[0][0],2)
   const winners=new Set()
   let games=0,steps=0,withoutMain=false
   for(const a of customers)for(const b of customers){

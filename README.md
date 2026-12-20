@@ -16,6 +16,7 @@
 
 1. Loe ülesannet. Tabeli nimel klõpsates näed selle sisu. Veergude all on tabelite seosed. Ka teisi tabeleid saab uurida.
 2. Kirjuta üks SQL-lause. `SE` pakub märksõna `SELECT` ja veeru järel `FR` märksõna `FROM`. Tabeli või selle aliase järel kirjuta punkt, et näha veerge. Vali nooleklahvidega ja kinnita Tabiga. Käivita päring nupust või klahvidega Ctrl + Enter.
+   Nupp „Katseta“ käivitab ühe SQL-lause viimase kinnitatud seisu koopial, ka siis, kui soovid lugemisülesande ajal andmeid muuta. Näiteks saad käsuga `UPDATE kliendid SET ooteaeg = 60 WHERE id = 1 RETURNING nimi, ooteaeg` näha uut väärtust. Järgmisel katsel on algne väärtus tagasi. Katset ei hinnata lahendusena.
 3. Vaata tulemust või SQLite’i veateadet. Katsetamine ei kuluta mänguaega. Õige tulemuse järel kinnita samm. Kolmanda päringu järel vali kaks eri klienti. Valiku muutmiseks klõpsa valitud nimel uuesti.
 4. Lisa kliendid järjekorda, arvuta portsjonid ja tööaeg ning kontrolli tarvikuid. Valmista kummagi kliendi road eraldi. Iga portsjon vähendab vastava roa varu ühe võrra. Köögi inventar näitab koostisosi ja allesjäänud varusid.
 5. Pärast 16. sammu vali teenindusviis. Viimased neli SQL-lauset kontrollivad tarvikuid, kulutavad taldrikuid või karpe, muudavad tellimuste olekut ning eemaldavad teenindatud kliendid järjekorrast. Vajuta „Lõpeta tööpäev“.

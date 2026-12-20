@@ -175,12 +175,12 @@ function feedback(text,style=''){
 function execute(sql,preview=false){
   if(busy||!catalog.length)return
   busy=true
-  $('run').disabled=true
+  $('try').disabled=$('run').disabled=true
   $('menu').hidden=true
   $('next').replaceChildren()
   $('output').replaceChildren()
   feedback('Päring on pooleli…')
-  const worker=new Worker('worker.js?v=check30')
+  const worker=new Worker('worker.js?v=try31')
   let timer=setTimeout(()=>finish({error:'Andmebaasi laadimine võttis liiga kaua aega. Proovi uuesti.'}),30000)
   worker.onerror=()=>finish({error:'SQLite ei käivitunud. Ava mäng veebiserveri kaudu.'})
   worker.onmessage=e=>{
@@ -194,7 +194,7 @@ function execute(sql,preview=false){
     clearTimeout(timer)
     worker.terminate()
     busy=false
-    $('run').disabled=false
+    $('try').disabled=$('run').disabled=false
     if(error)return feedback(error,'error')
     if(columns.length){
       const table=add($('output'),'table','')
@@ -206,6 +206,7 @@ function execute(sql,preview=false){
       })
       if(!values.length)add($('output'),'p','0 rida')
     }else add($('output'),'p','SQLite’i mõjutatud ridu: '+changes)
+    if(preview==='trial')return feedback('Katse õnnestus. Mänguseis ei muutunud. Lahenduse kontrollimiseks vajuta „Käivita päring“.')
     if(preview)return feedback(sql)
     if(hint)return feedback(hint,'error')
     if(!ok)return feedback(!recipe(guests,mode)[step].write?'Kontrolli veerge, ridu ja tingimusi. Proovi uuesti.':'Soovitud muudatus jäi tegemata. Taastasin eelmise seisu.','error')
@@ -214,6 +215,7 @@ function execute(sql,preview=false){
     $('next').scrollIntoView({block:'nearest'})
   }
 }
+$('try').onclick=()=>execute(input.value,'trial')
 $('run').onclick=()=>execute(input.value)
 input.onkeydown=e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();execute(input.value)}
@@ -268,8 +270,8 @@ function nextActions(){
 }
 
 function loadMenu(){
-  const worker=new Worker('worker.js?v=check30')
-  $('run').disabled=true
+  const worker=new Worker('worker.js?v=try31')
+  $('try').disabled=$('run').disabled=true
   feedback('Laadin köögi andmeid…')
   function fail(){
     clearTimeout(timeout)
@@ -283,7 +285,7 @@ function loadMenu(){
     clearTimeout(timeout)
     worker.terminate()
     catalog=data.catalog
-    $('run').disabled=false
+    $('try').disabled=$('run').disabled=false
     render()
   }
   worker.postMessage({init:true})

@@ -156,3 +156,7 @@ h1{font-size:32px}
   .plates img{height:47px}
   .ticket{font-size:13px}
 }
+
+.actions{flex-wrap:wrap}
+#try{border:1px solid #b5c8bf;color:var(--green);padding:11px 16px;margin-left:auto}
+@media(max-width:540px){.actions span{display:none}.actions{gap:6px}#try,#run{padding:10px;font-size:13px}}
