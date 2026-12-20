@@ -17,7 +17,46 @@ $('reset').onclick=()=>{
   }
 }
 $('clear').onclick=()=>{input.value='';input.focus()}
+const art=fetch('lasanje.svg?v=layers1').then(r=>r.text()).then(text=>{
+  const svg=new DOMParser().parseFromString(text,'image/svg+xml').documentElement
+  const stack=svg.querySelector('#stack')
+  if(!stack)return
+  document.querySelector('.hero img').replaceWith(svg)
+  paintDish(svg)
+}).catch(()=>{}) // The static illustration remains available offline.
+
+function paintDish(svg){
+  if(!svg)return
+  const stack=svg.querySelector('#stack')
+  stack.replaceChildren()
+  for(let i=0;i<step;i++){
+    const layer=document.createElementNS(svg.namespaceURI,'use')
+    layer.setAttribute('href','#layer')
+    layer.setAttribute('y',23-i*69/9)
+    stack.append(layer)
+  }
+  const top=svg.querySelector('#top')
+  top.style.display=step?'':'none'
+  top.setAttribute('transform','translate(0 '+(10-step)*69/9+')')
+  svg.querySelector('#garnish').style.display=step===10?'':'none'
+  svg.setAttribute('aria-label','Lasanje, '+step+' kihti kümnest')
+}
+
+function kitchen(){
+  paintDish(document.querySelector('.hero svg'))
+  const list=$('stock')
+  list.replaceChildren()
+  const items=['Laud 7','6 portsjonit','Pastaplaadid · 350 g','Valge kaste ja täidis',
+    'Mozzarella · 220 g','Parmesan · 80 g',sort===1?'Roma · 700 g':'Kirss · 600 g']
+  const count=step<5?step:step===5?6:7
+  for(const item of items.slice(0,count))add(list,'span',item)
+  const status=['Ootan tellimust','Tellimus käes','Vajan 300 g pastat','Pasta olemas','Kastmed valmis',
+    'Juust riivitud','Kõik koostisosad olemas','Vorm täidetud','Ahi '+oven+' valitud','Lasanje küps','Serveeritud']
+  $('stockState').textContent=status[step]
+}
+
 function render(){
+  kitchen()
   const done=step===10
   $('score').textContent=step+' / 10 tehtud'
   $('phase').textContent=['Tellimus','Tellimus','Ettevalmistus','Kastmed','Juust','Tomatid','Ladumine','Varud','Küpsetamine','Serveerimine','Valmis!'][step]

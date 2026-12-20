@@ -78,3 +78,10 @@ h1{font-size:32px}
 
 #next p{width:100%;font-size:14px}
 #next button:disabled{background:#eee9e1;color:#75554b;cursor:default}
+.hero svg{position:absolute;right:0;top:0;width:46%;height:100%}
+.pantry{margin:-6px 0 20px;padding:13px 20px;border-radius:14px;background:#e8efe5;color:var(--green);font-size:14px}
+.pantry b{margin-right:12px}
+#stock{display:flex;flex-wrap:wrap;gap:6px}
+#stock span{margin-top:7px;padding:3px 9px;border-radius:6px;background:#fffdf6}
+@media(max-width:850px){.hero svg{width:39%}}
+@media(max-width:600px){.hero svg{width:35%;height:86px}.pantry{padding:10px 14px}.hero h1{font-size:clamp(23px,7vw,32px)}}
