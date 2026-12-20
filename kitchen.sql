@@ -15,7 +15,7 @@ CREATE TABLE tellimused(
  PRIMARY KEY(klient_id,roog_id)
 );
 INSERT INTO tellimused(klient_id,roog_id) VALUES
- (1,1),(1,3),(2,2),(2,3),(3,1),(3,2),(4,1),(4,2),(4,3),(5,2);
+ (1,1),(1,3),(2,2),(2,3),(3,1),(3,2),(4,1),(4,2),(4,3),(5,3);
 
 CREATE TABLE jarjekord(klient_id INTEGER PRIMARY KEY REFERENCES kliendid(id));
 CREATE TABLE tarvikud(id INTEGER PRIMARY KEY, nimi TEXT, viis TEXT, varu INTEGER);

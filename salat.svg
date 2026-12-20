@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">
+<defs>
+<g id="slice"><circle r="33" fill="#bb3520" stroke="#812916" stroke-width="2"/><circle r="29" fill="#f46238"/><path fill="#ffc272" d="M0-24Q-17-23-21-9L-4-4M23-6Q20-21 6-24L4-4M19 11Q12 26-5 24L3 5M-23 0Q-25 13-13 19L-5 2"/><circle r="5" fill="#ffdb8d"/></g>
+<g id="leaf"><path fill="#226342" d="M0 0Q-9-33 42-38Q40 6 0 0"/><path fill="#6ba141" d="M0 0Q-9-33 42-38Z"/><path stroke="#badd77" stroke-width="2" d="M-6 5L32-29"/></g>
+</defs>
+<ellipse cx="120" cy="111" rx="114" ry="81" fill="#8f4426" opacity=".17"/>
+<g stroke="#23513d" stroke-width="3"><ellipse cx="120" cy="101" rx="113" ry="81" fill="#fffcf0"/><ellipse cx="120" cy="101" rx="101" ry="71" fill="#fff3cd"/></g>
+<g transform="translate(120 99) scale(1 .75) rotate(0)"><circle cx="56" cy="-23" r="32" fill="#fffaf0" stroke="#d7bb88" stroke-width="2"/><use href="#slice" x="56" y="6"/></g>
+<g transform="translate(120 99) scale(1 .75) rotate(60)"><circle cx="56" cy="-23" r="32" fill="#fffaf0" stroke="#d7bb88" stroke-width="2"/><use href="#slice" x="56" y="6"/></g>
+<g transform="translate(120 99) scale(1 .75) rotate(120)"><circle cx="56" cy="-23" r="32" fill="#fffaf0" stroke="#d7bb88" stroke-width="2"/><use href="#slice" x="56" y="6"/></g>
+<g transform="translate(120 99) scale(1 .75) rotate(180)"><circle cx="56" cy="-23" r="32" fill="#fffaf0" stroke="#d7bb88" stroke-width="2"/><use href="#slice" x="56" y="6"/></g>
+<g transform="translate(120 99) scale(1 .75) rotate(240)"><circle cx="56" cy="-23" r="32" fill="#fffaf0" stroke="#d7bb88" stroke-width="2"/><use href="#slice" x="56" y="6"/></g>
+<g transform="translate(120 99) scale(1 .75) rotate(300)"><circle cx="56" cy="-23" r="32" fill="#fffaf0" stroke="#d7bb88" stroke-width="2"/><use href="#slice" x="56" y="6"/></g>
+<use href="#leaf" x="119" y="95"/><use href="#leaf" transform="translate(120 94) rotate(-80)"/><use href="#leaf" transform="translate(121 94) rotate(140)"/>
+</svg>

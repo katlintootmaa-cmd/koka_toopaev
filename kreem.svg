@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 210">
+<defs><g id="berry" stroke="#9e2339" stroke-width="1.5" fill="#d53555"><circle cy="-10" r="8"/><circle cx="-10" cy="-3" r="8"/><circle cx="9" cy="-3" r="8"/><circle cy="1" r="8"/><circle cx="-6" cy="9" r="7"/><circle cx="6" cy="9" r="7"/><circle cx="-10" cy="-6" r="3" fill="#ff9393" stroke="none"/></g></defs>
+<ellipse cx="105" cy="181" rx="82" ry="14" fill="#91402b" opacity=".19"/>
+<g stroke="#284e3e" stroke-width="3" fill="#fffdf3"><ellipse cx="105" cy="174" rx="49" ry="10"/><path d="M96 124L93 161Q93 167 78 171Q106 179 132 171Q116 167 116 161L114 124Z"/><path d="M19 62C29 164 181 164 191 62Z"/></g>
+<path d="M24 79Q64 100 105 85T186 79Q163 126 116 109T41 107Z" fill="#df6082"/>
+<ellipse cx="105" cy="64" rx="86" ry="24" fill="#ffd7d9" stroke="#284e3e" stroke-width="3"/>
+<path d="M37 64Q34 47 62 44Q65 26 96 30Q118 28 115 12Q145 21 146 40Q175 47 172 64Q106 87 37 64" fill="#fffdf1" stroke="#cc8462" stroke-width="2"/>
+<path d="M108 38Q107 9 68 8Q69 35 108 38" fill="#397343"/>
+<use href="#berry" x="65" y="53"/><use href="#berry" x="125" y="36"/><use href="#berry" x="147" y="60"/><use href="#berry" x="101" y="63"/>
+</svg>

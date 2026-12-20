@@ -3,18 +3,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koka tööpäev · SQL-mäng</title>
-<link rel="stylesheet" href="style.css?v=kitchen2">
+<link rel="stylesheet" href="style.css?v=shift1">
 <header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 2-16 9 9 0 0 1 16 0 8 8 0 0 1 2 16v10H8zM8 26h20M14 22l-1-6m9 6 1-6"/></svg>Koka tööpäev</strong>
 <button id="help">?　Mängujuhend</button><button id="reset">↺　Alusta uuesti</button></nav></header>
 <main>
 <section class="hero">
-<small>SQL-MÄNG　 /　 LAUD 7</small>
-<h1>Lasanjeõhtu</h1>
-<p>Valmista kümne SQL-päringuga lasanje ja serveeri see lauale 7.</p>
+<small>SQL-MÄNG　 /　 ÕHTUNE VAHETUS</small>
+<h1>Koka tööpäev</h1>
+<p>Vali viiest kliendist kaks. Valmista 20 SQL-sammuga nende road ja serveeri need saalis või paki kaasa.</p>
 <div class="progress"><b id="score"></b><span id="phase"></span></div><div id="bar"></div>
-<img src="lasanje.svg" alt="Basiilikuga lasanje taldrikul">
+<div class="courses"><img data-id="1" src="salat.svg" alt="Caprese salat"><img data-id="2" src="lasanje.svg?v=shift1" alt="Lasanje"><img data-id="3" src="kreem.svg" alt="Marjakreem"></div>
 </section>
-<section class="pantry"><b>Köögi inventar</b><span id="stockState"></span><div id="stock"></div></section>
+<section class="pantry"><b>Tellimused</b><span id="stockState"></span><div id="stock"></div><details id="inventory" hidden><summary>Köögi inventar ja koostisosad</summary><div id="supplies"></div></details></section>
 <div class="grid">
 <article>
 <small id="number"></small><h2 id="title"></h2><p id="goal"></p>
@@ -36,8 +36,9 @@
 <dialog><h2>Mängujuhend</h2>
 <p>Kirjuta igal sammul üks SQL-lause. Ülesande all olevad märksõnad aitavad sul alustada. Klõpsa tabeli nimel, et näha andmeid.</p>
 <p>Vali soovitus nooleklahvidega ja kinnita valik tabeldusklahviga (Tab). Kirjuta tekstiväärtused ülakomade vahele. Vajuta nuppu „Käivita päring“ või kasuta klahvikombinatsiooni Ctrl + Enter.</p>
-<p>Katseta vabalt. Mäng võtab vigased muudatused tagasi. Kui tulemus on õige, liigu edasi. Kuuendas ülesandes vali tomatisort. Sellest sõltuvad küpsetustemperatuur ja küpsetusaeg. Pärast varude uuendamist vali ahi. Koos ooteajaga on küpsetamiseks 45 minutit.</p>
+<p>Kolmanda päringu järel vali kaks klienti. Iga käik võtab köögis aega. Mõlemad kliendid saavad toidu korraga. Päringute kirjutamisele kulunud aeg ei lähe arvesse.</p>
+<p>16. sammu järel vali saal (+8 min) või kaasamüük (+3 min ja 1 € karbi eest). Õigel ajal teenindatud klient jätab 3 € jootraha. Mõlemad lõpud nõuavad 20 õnnestunud SQL-lauset.</p>
 <p>Mäng salvestab sinu edenemise selles brauseris. Kui alustad uuesti, taastab mäng kõik varud.</p>
 <form method="dialog"><button class="primary">Selge</button></form></dialog>
-<script src="recipe.js?v=kitchen2"></script><script src="game.js?v=kitchen3"></script><script src="complete.js?v=kitchen2"></script>
+<script src="recipe.js?v=shift1"></script><script src="game.js?v=shift1"></script><script src="complete.js?v=shift1"></script>
 </html>

@@ -81,7 +81,40 @@ h1{font-size:32px}
 .hero svg{position:absolute;right:0;top:0;width:46%;height:100%}
 .pantry{margin:-6px 0 20px;padding:13px 20px;border-radius:14px;background:#e8efe5;color:var(--green);font-size:14px}
 .pantry b{margin-right:12px}
-#stock{display:flex;flex-wrap:wrap;gap:6px}
-#stock span{margin-top:7px;padding:3px 9px;border-radius:6px;background:#fffdf6}
 @media(max-width:850px){.hero svg{width:39%}}
 @media(max-width:600px){.hero svg{width:35%;height:86px}.pantry{padding:10px 14px}.hero h1{font-size:clamp(23px,7vw,32px)}}
+.courses{position:absolute;inset:0 0 0 auto;width:44%;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.courses:before{content:"";position:absolute;inset:-60%;transform:rotate(22deg);left:27%;background:repeating-linear-gradient(90deg,#d94e3338 0 15px,transparent 15px 30px),repeating-linear-gradient(#d94e3338 0 15px,#fff7df 15px 30px);z-index:-1}
+.hero .courses img{position:static;width:37%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 5px #7f331126)}
+.hero .courses img[data-id="2"]{width:63%;margin:0 -16%;transform:translateY(17%);z-index:1}
+.hero .courses img[data-id="3"]{width:32%;transform:translateY(-13%)}
+.hero .courses img.ready{filter:drop-shadow(0 0 8px white) drop-shadow(0 6px 6px #164b3c70)}
+#stock,#supplies,.guests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#stock>div,#supplies>div,.guests button{background:#fffdf6;padding:10px 14px;border:1px solid #d5dfd1;border-radius:10px;text-align:left}
+#stock:not(:empty){margin-top:10px}
+#stock small{font-size:10px;letter-spacing:1px}
+.guests{width:100%}
+.guests button span{display:block;font-weight:400;font-size:13px}
+.guests button[aria-pressed=true]{background:#e2f0db;border-color:#164b3c;box-shadow:inset 4px 0 #164b3c}
+.guests button[aria-pressed=true] b:before{content:'✓ '}
+#next .primary{white-space:normal;text-align:left}
+.ending{grid-column:1/-1;border-top:6px solid var(--green)}
+.ending.kaasa{border-color:var(--red)}
+.ending p{margin:8px 0 15px}
+#bar{gap:3px}
+#menu{max-width:90%}
+@media(max-width:600px){
+.courses{position:relative;width:100%;height:118px;margin:12px auto -17px}
+.courses:before{inset:0 -30px;transform:none}
+.hero .courses img{max-height:105px}
+.hero .courses img[data-id="2"]{transform:translateY(6%)}
+.hero .courses img[data-id="3"]{transform:none}
+#stock,#supplies,.guests{grid-template-columns:100%}
+.hero h1{font-size:36px}
+#stockState{display:block}
+}
+
+.courses img[hidden]{display:none}
+#inventory summary{display:inline-block}
+#inventory summary:before{content:"＋ "}
+#inventory[open] summary:before{content:"− "}
